@@ -41,4 +41,4 @@
 - 设备上的脚本为了"和真机上测过的逐字节一致"没有做任何重排和改名；可以改进但这次没动的地方逐条记在 [docs/file-map.md](docs/file-map.md) 末尾。
 - `koreader/kindleui.koplugin/check_kindleui.py` 是静态检查，不分作用域（声明在别的函数里的名字也算"声明过"），`kindleui_bg.lua` 不在检查范围内。它漏过两次真问题。
 - 几个文件头的注释过时了（比如 `device/core/agent.sh` 还写着"每小时自动开 Wi-Fi"），为了保持和设备一致没有改。
-- 许可证还没定；第三方组件的情况见 [THIRD-PARTY.md](THIRD-PARTY.md)。
+- 第三方组件各自的许可和来源见 [THIRD-PARTY.md](THIRD-PARTY.md)；仓库里带着的亚马逊程序包没有再分发的授权，权利人要求时会撤下。
