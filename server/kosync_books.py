@@ -29,7 +29,7 @@ def opds_copy(bid, fmt):
     所以它的指纹和书库里存的那份不一样，要单独算。用书库的出厂默认账号下载到临时文件。"""
     import base64, tempfile, urllib.request
     req = urllib.request.Request("http://192.168.1.2:8083/opds/download/%d/%s/" % (bid, fmt.lower()),
-                                 headers={"Authorization": "Basic " + base64.b64encode(b"admin:admin123").decode()})
+                                 headers={"Authorization": "Basic " + base64.b64encode((os.environ.get("CWA_USER", "admin") + ":" + os.environ.get("CWA_PASS", "admin123")).encode()).decode()})
     with urllib.request.urlopen(req, timeout=120) as r, tempfile.NamedTemporaryFile(suffix="." + fmt.lower()) as tmp:
         while True:
             chunk = r.read(1 << 16)

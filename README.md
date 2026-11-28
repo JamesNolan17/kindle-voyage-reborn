@@ -310,8 +310,13 @@ flowchart LR
 - **[Tailscale](https://tailscale.com/)**、**[Calibre-Web-Automated](https://github.com/crocodilestick/Calibre-Web-Automated)**、**[霞鹜文楷](https://github.com/lxgw/LxgwWenKai)**、**MobileRead 论坛**。
 - 顶栏按钮是在亚马逊系统程序包的副本上改的，"同步"图标取自系统自带图标。这些不是本项目的东西。
 
-## 许可和现状
+## 许可
 
-许可还没定：仓库里带着改过的 azwreader 插件，两个自写插件调用 KOReader 的内部接口，定之前要先核对它们的许可条件。逐项情况见 [THIRD-PARTY.md](THIRD-PARTY.md)。
+- **代码**：[AGPL-3.0-or-later](LICENSE)。可以用、可以改、可以再分享，但改过的版本也必须用同样的许可公开源码（包括拿它做成网络服务的情况）。
+- **文档和图片**：[CC BY-NC-SA 4.0](LICENSE-docs.md)。署名、非商业、相同方式共享。
+- **第三方的东西**各按各的许可，见 [THIRD-PARTY.md](THIRD-PARTY.md)：仓库里带着改过的 azwreader 插件（GPL-3.0-or-later）；两个自写的 KOReader 插件调用 KOReader（AGPL-3.0）的内部接口。
+- **没有任何担保。** 这是在一台机器上做出来的个人项目，照着做的后果自己承担，先看 [风险说明](docs/risks.md)。
 
-当前是没有脱敏的版本，目标是让同款机器开箱即用：代码里是原机主环境的真实地址和路径，`assets/system-ui-fw5.13.6/` 里是改过的亚马逊系统程序包（没有再分发的授权，公开之前要决定去留）。
+Copyright © 2026 JamesNolan17
+
+代码里是原机主环境的真实地址和路径（家里的局域网地址、Tailscale 地址、目录名），要换成你自己的，清单见 [docs/porting.md](docs/porting.md)。

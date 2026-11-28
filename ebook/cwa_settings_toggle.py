@@ -1,6 +1,7 @@
 # 看 / 改书库（Calibre-Web-Automated，本机 8083）"CWA 设置"页上的开关。在 NAS 上运行，用书库出厂的默认账号登录。
 # 用法：python3 cwa_settings_toggle.py                                  只看当前设置，不改
 #       python3 cwa_settings_toggle.py apply on=名字,名字 off=名字 target=azw3   打开 / 关掉指定的勾选项、改自动转换的目标格式；其余原样提交回去
+import os
 import re, sys, json, urllib.request, urllib.parse, http.cookiejar
 from html.parser import HTMLParser
 B = "http://127.0.0.1:8083"
@@ -14,7 +15,7 @@ def post(p, pairs):
     with op.open(req, timeout=120) as r: return r.status, r.geturl(), r.read().decode("utf-8", "replace")
 h = get("/login")
 tok = re.search(r'name="csrf_token"[^>]*value="([^"]+)"', h).group(1)
-st, url, h = post("/login", [("csrf_token", tok), ("username", "admin"), ("password", "admin123"), ("next", "/")])
+st, url, h = post("/login", [("csrf_token", tok), ("username", os.environ.get("CWA_USER", "admin")), ("password", os.environ.get("CWA_PASS", "admin123")), ("next", "/")])
 if "logout" not in h.lower(): sys.exit("没登录上（默认密码可能已经改了）")
 
 class P(HTMLParser):

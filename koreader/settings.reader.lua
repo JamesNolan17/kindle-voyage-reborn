@@ -84,7 +84,6 @@ return {
     ["cre_header_title"] = 1,
     ["default_highlight_action"] = "ask",
     ["dev_no_c_blitter"] = false,
-    ["device_id"] = "00C989596D154A509DA8754D96BBDB90",
     ["device_status_battery_interval_minutes"] = 10,
     ["device_status_battery_threshold"] = 20,
     ["device_status_battery_threshold_high"] = 100,

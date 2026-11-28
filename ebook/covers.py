@@ -12,7 +12,8 @@
   中文书：豆瓣图书的搜索建议接口（大图最大到 1080 宽）、微信读书的搜索接口（固定 428 宽）
   英文书：苹果图书的 iTunes Search API（大图到 1300 宽以上）、Open Library
 打分：书名相似度 60 分 + 作者相似度 25 分 + 分辨率 15 分；宽高比不像书的扣分。
-书库登录：目前用出厂默认账号（admin / admin123）。用户改了密码后 apply / auto / retitle 会失败并明说原因。"""
+书库登录：账号密码读环境变量 CWA_USER / CWA_PASS；没设时用 Calibre-Web 的出厂值（admin / admin123）。
+登录不上时 apply / auto / retitle 会失败并明说原因。"""
 import difflib, html, http.cookiejar, io, json, os, re, sqlite3, struct, sys, time, urllib.parse, urllib.request, uuid
 
 H = "/volume1/homes/JamesNolan17"
@@ -159,7 +160,7 @@ class Web:
         self.op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
         h = self.op.open(CWA + "/login", timeout=30).read().decode()
         tok = re.search(r'name="csrf_token"[^>]*value="([^"]+)"', h).group(1)
-        r = self.op.open(urllib.request.Request(CWA + "/login", data=urllib.parse.urlencode({"csrf_token": tok, "username": "admin", "password": "admin123", "next": "/"}).encode()), timeout=30).read().decode("utf-8", "replace")
+        r = self.op.open(urllib.request.Request(CWA + "/login", data=urllib.parse.urlencode({"csrf_token": tok, "username": os.environ.get("CWA_USER", "admin"), "password": os.environ.get("CWA_PASS", "admin123"), "next": "/"}).encode()), timeout=30).read().decode("utf-8", "replace")
         if "logout" not in r.lower():
             raise SystemExit("登录书库失败：出厂默认密码已经不能用了（用户改过密码）。封面工具的 apply / auto / retitle 需要另想登录办法。")
 
