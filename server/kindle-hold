@@ -1,0 +1,10 @@
+#!/bin/sh
+# 远程维护开关（步骤 545）：kindle-hold on | off | status
+# on  = 让 Kindle 下次同步后保持 Wi-Fi 在线（醒着的时候），方便连进去干活；6 小时后自动失效
+# off = 撤销。Kindle 要到下次同步（醒着且联网时最多十分钟一次，用电池时最多一小时一次）才会看到变化。
+F=$HOME/nas-admin/kindle-feed/hold.txt
+case "$1" in
+  on) echo 1 > $F ;;
+  off) echo 0 > $F ;;
+esac
+echo "hold.txt = $(cat $F 2>/dev/null)（$(date -r $F '+%F %T' 2>/dev/null)）"

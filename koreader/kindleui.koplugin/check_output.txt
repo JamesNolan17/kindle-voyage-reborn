@@ -1,0 +1,1068 @@
+注意：没有检查 kindleui_bg.lua（只在真机上测过，原因见脚本里的注释）
+KOReader 源码：/work/tmp/kor/ko/koreader-2026.07.1
+插件目录：/work/kindle-voyage-reborn/koreader/kindleui.koplugin
+文件：_meta.lua、kindleui_aa.lua、kindleui_bar.lua、kindleui_goto.lua、kindleui_loc.lua、kindleui_more.lua、kindleui_util.lua、main.lua
+
+== 1–3 词法、配对、未声明的名字
+✓ _meta.lua: 5 行，24 个词，function 0 / if 0 / end 0，字符串 3 个，声明的名字 1 个
+✓ kindleui_aa.lua: 595 行，6081 个词，function 54 / if 36 / end 105，字符串 120 个，声明的名字 126 个
+✓ kindleui_bar.lua: 663 行，6636 个词，function 47 / if 63 / end 122，字符串 123 个，声明的名字 126 个
+✓ kindleui_goto.lua: 719 行，6353 个词，function 45 / if 83 / end 144，字符串 134 个，声明的名字 159 个
+✓ kindleui_loc.lua: 164 行，1185 个词，function 8 / if 27 / end 38，字符串 20 个，声明的名字 38 个
+✓ kindleui_more.lua: 532 行，4407 个词，function 42 / if 53 / end 108，字符串 86 个，声明的名字 133 个
+✓ kindleui_util.lua: 238 行，1245 个词，function 18 / if 29 / end 50，字符串 57 个，声明的名字 60 个
+✓ main.lua: 1141 行，6891 个词，function 141 / if 164 / end 309，字符串 295 个，声明的名字 151 个
+
+== 4 require 的模块
+✓ _meta.lua:1: require("gettext") → KOReader 源码树：frontend/gettext.lua
+✓ kindleui_aa.lua:6: require("device") → KOReader 源码树：frontend/device.lua
+✓ kindleui_aa.lua:7: require("ui/event") → KOReader 源码树：frontend/ui/event.lua
+✓ kindleui_aa.lua:8: require("ui/geometry") → KOReader 源码树：frontend/ui/geometry.lua
+✓ kindleui_aa.lua:9: require("ui/gesturerange") → KOReader 源码树：frontend/ui/gesturerange.lua
+✓ kindleui_aa.lua:10: require("ui/widget/container/inputcontainer") → KOReader 源码树：frontend/ui/widget/container/inputcontainer.lua
+✓ kindleui_aa.lua:11: require("ui/widget/notification") → KOReader 源码树：frontend/ui/widget/notification.lua
+✓ kindleui_aa.lua:12: require("ui/uimanager") → KOReader 源码树：frontend/ui/uimanager.lua
+✓ kindleui_aa.lua:13: require("logger") → KOReader 源码树：frontend/logger.lua
+✓ kindleui_aa.lua:14: require("kindleui_util") → 本插件：kindleui.koplugin/kindleui_util.lua
+✓ kindleui_aa.lua:135: require("ui/widget/notification") → KOReader 源码树：frontend/ui/widget/notification.lua
+✓ kindleui_bar.lua:6: require("device") → KOReader 源码树：frontend/device.lua
+✓ kindleui_bar.lua:7: require("ui/event") → KOReader 源码树：frontend/ui/event.lua
+✓ kindleui_bar.lua:8: require("ui/geometry") → KOReader 源码树：frontend/ui/geometry.lua
+✓ kindleui_bar.lua:9: require("ui/gesturerange") → KOReader 源码树：frontend/ui/gesturerange.lua
+✓ kindleui_bar.lua:10: require("ui/widget/container/inputcontainer") → KOReader 源码树：frontend/ui/widget/container/inputcontainer.lua
+✓ kindleui_bar.lua:11: require("ui/uimanager") → KOReader 源码树：frontend/ui/uimanager.lua
+✓ kindleui_bar.lua:12: require("logger") → KOReader 源码树：frontend/logger.lua
+✓ kindleui_bar.lua:13: require("kindleui_util") → 本插件：kindleui.koplugin/kindleui_util.lua
+△ kindleui_goto.lua:15: require("ffi/blitbuffer") → 基础库 / 系统库：源码树里没有源文件；frontend/plugins 里有 94 处同样的 require
+✓ kindleui_goto.lua:16: require("device") → KOReader 源码树：frontend/device.lua
+✓ kindleui_goto.lua:17: require("ui/event") → KOReader 源码树：frontend/ui/event.lua
+✓ kindleui_goto.lua:18: require("ui/geometry") → KOReader 源码树：frontend/ui/geometry.lua
+✓ kindleui_goto.lua:19: require("ui/gesturerange") → KOReader 源码树：frontend/ui/gesturerange.lua
+✓ kindleui_goto.lua:20: require("ui/widget/container/inputcontainer") → KOReader 源码树：frontend/ui/widget/container/inputcontainer.lua
+✓ kindleui_goto.lua:21: require("ui/uimanager") → KOReader 源码树：frontend/ui/uimanager.lua
+✓ kindleui_goto.lua:22: require("logger") → KOReader 源码树：frontend/logger.lua
+✓ kindleui_goto.lua:23: require("kindleui_loc") → 本插件：kindleui.koplugin/kindleui_loc.lua
+✓ kindleui_goto.lua:24: require("kindleui_util") → 本插件：kindleui.koplugin/kindleui_util.lua
+✓ kindleui_loc.lua:6: require("logger") → KOReader 源码树：frontend/logger.lua
+✓ kindleui_loc.lua:39: require("kindlepos") → 兄弟插件（运行时才 require，带 pcall）：kindlesync.koplugin/kindlepos.lua
+△ kindleui_more.lua:21: require("ffi/blitbuffer") → 基础库 / 系统库：源码树里没有源文件；frontend/plugins 里有 94 处同样的 require
+✓ kindleui_more.lua:22: require("device") → KOReader 源码树：frontend/device.lua
+✓ kindleui_more.lua:23: require("ui/event") → KOReader 源码树：frontend/ui/event.lua
+✓ kindleui_more.lua:24: require("ui/geometry") → KOReader 源码树：frontend/ui/geometry.lua
+✓ kindleui_more.lua:25: require("ui/gesturerange") → KOReader 源码树：frontend/ui/gesturerange.lua
+✓ kindleui_more.lua:26: require("ui/widget/container/inputcontainer") → KOReader 源码树：frontend/ui/widget/container/inputcontainer.lua
+✓ kindleui_more.lua:27: require("ui/uimanager") → KOReader 源码树：frontend/ui/uimanager.lua
+✓ kindleui_more.lua:28: require("logger") → KOReader 源码树：frontend/logger.lua
+✓ kindleui_more.lua:29: require("kindleui_goto") → 本插件：kindleui.koplugin/kindleui_goto.lua
+✓ kindleui_more.lua:30: require("kindleui_util") → 本插件：kindleui.koplugin/kindleui_util.lua
+△ kindleui_util.lua:4: require("ffi/blitbuffer") → 基础库 / 系统库：源码树里没有源文件；frontend/plugins 里有 94 处同样的 require
+✓ kindleui_util.lua:5: require("device") → KOReader 源码树：frontend/device.lua
+✓ kindleui_util.lua:6: require("ui/font") → KOReader 源码树：frontend/ui/font.lua
+✓ kindleui_util.lua:7: require("ui/widget/iconwidget") → KOReader 源码树：frontend/ui/widget/iconwidget.lua
+✓ kindleui_util.lua:8: require("ui/widget/imagewidget") → KOReader 源码树：frontend/ui/widget/imagewidget.lua
+✓ kindleui_util.lua:9: require("ui/widget/textwidget") → KOReader 源码树：frontend/ui/widget/textwidget.lua
+△ kindleui_util.lua:10: require("libs/libkoreader-lfs") → 基础库 / 系统库：源码树里没有源文件；frontend/plugins 里有 74 处同样的 require
+✓ kindleui_util.lua:11: require("logger") → KOReader 源码树：frontend/logger.lua
+✓ main.lua:11: require("device") → KOReader 源码树：frontend/device.lua
+✓ main.lua:12: require("ui/event") → KOReader 源码树：frontend/ui/event.lua
+✓ main.lua:13: require("ui/widget/notification") → KOReader 源码树：frontend/ui/widget/notification.lua
+✓ main.lua:14: require("ui/uimanager") → KOReader 源码树：frontend/ui/uimanager.lua
+✓ main.lua:15: require("ui/widget/container/widgetcontainer") → KOReader 源码树：frontend/ui/widget/container/widgetcontainer.lua
+✓ main.lua:16: require("logger") → KOReader 源码树：frontend/logger.lua
+✓ main.lua:34: require("kindleui_util") → 本插件：kindleui.koplugin/kindleui_util.lua
+✓ main.lua:85: require("kindleui_util") → 本插件：kindleui.koplugin/kindleui_util.lua
+✓ main.lua:93: require("kindleui_util") → 本插件：kindleui.koplugin/kindleui_util.lua
+△ main.lua:109: require("libs/libkoreader-lfs") → 基础库 / 系统库：源码树里没有源文件；frontend/plugins 里有 74 处同样的 require
+✓ main.lua:289: require("kindleui_bar") → 本插件：kindleui.koplugin/kindleui_bar.lua
+✓ main.lua:343: require("kindleui_loc") → 本插件：kindleui.koplugin/kindleui_loc.lua
+△ main.lua:378: require("liblipclua") → 基础库 / 系统库：源码树里没有源文件；frontend/plugins 里有 16 处同样的 require
+✓ main.lua:389: require("ui/network/manager") → KOReader 源码树：frontend/ui/network/manager.lua
+✓ main.lua:403: require("ui/network/manager") → KOReader 源码树：frontend/ui/network/manager.lua
+△ main.lua:428: require("liblipclua") → 基础库 / 系统库：源码树里没有源文件；frontend/plugins 里有 16 处同样的 require
+✓ main.lua:611: require("kindleui_util") → 本插件：kindleui.koplugin/kindleui_util.lua
+✓ main.lua:636: require("kindleui_bg") → 本插件：kindleui.koplugin/kindleui_bg.lua
+✓ main.lua:1043: require("kindleui_util") → 本插件：kindleui.koplugin/kindleui_util.lua
+✓ 没有在文件顶层 require 兄弟插件的模块（kindlepos 只在用到时 pcall(require)）
+
+== 5 用到的 模块.字段 / 对象:方法 是否有定义
+✓ kindleui_aa.lua:15: Device.screen  ←  frontend/device/generic/device.lua:79
+✓ kindleui_aa.lua:53: InputContainer:extend  ←  frontend/ui/widget/widget.lua:26
+✓ kindleui_aa.lua:75: it.widget:paintTo  ←  frontend/ui/widget/textwidget.lua:338
+△ kindleui_aa.lua:77: bb:paintRect  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 43 处
+✓ kindleui_aa.lua:84: w.free  ←  frontend/ui/widget/imagewidget.lua:600
+✓ kindleui_aa.lua:90: math.max  ←  Lua 标准库
+✓ kindleui_aa.lua:90: math.abs  ←  Lua 标准库
+✓ kindleui_aa.lua:92: math.floor  ←  Lua 标准库
+✓ kindleui_aa.lua:94: U.C_BLACK  ←  kindleui_util.lua:17
+✓ kindleui_aa.lua:101: U.C_WHITE  ←  kindleui_util.lua:18
+✓ kindleui_aa.lua:116: math.sqrt  ←  Lua 标准库
+✓ kindleui_aa.lua:136: N.notify  ←  frontend/ui/widget/notification.lua:162
+✓ kindleui_aa.lua:145: UIManager:show  ←  frontend/ui/uimanager.lua:156
+✓ kindleui_aa.lua:145: Notification:new  ←  frontend/ui/widget/widget.lua:40
+✓ kindleui_aa.lua:150: Aa:init  ←  kindleui_aa.lua:150
+△ kindleui_aa.lua:151: Screen:getWidth  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 221 处
+△ kindleui_aa.lua:151: Screen:getHeight  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 150 处
+✓ kindleui_aa.lua:152: self.sw  ←  kindleui_aa.lua（实例字段）
+✓ kindleui_aa.lua:152: self.sh  ←  kindleui_aa.lua:151
+✓ kindleui_aa.lua:153: self.k  ←  kindleui_aa.lua:153
+✓ kindleui_aa.lua:153: U.BASE_W  ←  kindleui_util.lua:16
+✓ kindleui_aa.lua:154: self.dimen  ←  kindleui_aa.lua:154
+✓ kindleui_aa.lua:154: Geom:new  ←  frontend/ui/geometry.lua:37
+✓ kindleui_aa.lua:155: self.list  ←  kindleui_aa.lua（实例字段）
+✓ kindleui_aa.lua:155: self.hits  ←  kindleui_aa.lua（实例字段）
+✓ kindleui_aa.lua:155: self.widgets  ←  kindleui_aa.lua（实例字段）
+✓ kindleui_aa.lua:156: self.panel_y  ←  kindleui_aa.lua:156
+✓ kindleui_aa.lua:156: self:S  ←  kindleui_aa.lua:167
+✓ kindleui_aa.lua:157: self.ges_events  ←  frontend/ui/widget/container/inputcontainer.lua:59
+✓ kindleui_aa.lua:157: GestureRange:new  ←  frontend/ui/gesturerange.lua:14
+✓ kindleui_aa.lua:159: Device:hasKeys  ←  frontend/device/generic/device.lua:92
+✓ kindleui_aa.lua:160: Device.input  ←  frontend/device/generic/device.lua:285
+✓ kindleui_aa.lua:162: self.key_events  ←  frontend/ui/widget/container/inputcontainer.lua:56
+✓ kindleui_aa.lua:167: Aa:S  ←  kindleui_aa.lua:167
+✓ kindleui_aa.lua:171: Aa:addText  ←  kindleui_aa.lua:171
+✓ kindleui_aa.lua:172: U.text  ←  kindleui_util.lua:115
+✓ kindleui_aa.lua:174: tw:getSize  ←  frontend/ui/widget/textwidget.lua:292
+✓ kindleui_aa.lua:174: <expr>.w  ←  getSize() 返回的 Geom 的字段
+✓ kindleui_aa.lua:181: tw:getBaseline  ←  frontend/ui/widget/textwidget.lua:312
+✓ kindleui_aa.lua:190: Aa:readState  ←  kindleui_aa.lua:190
+✓ kindleui_aa.lua:191: self.plugin  ←  kindleui_aa.lua:55
+✓ kindleui_aa.lua:192: plugin.ui  ←  frontend/apps/reader/readerui.lua（ReaderUI 建插件实例时传进来的 ui）
+✓ kindleui_aa.lua:193: ui.document  ←  frontend/apps/reader/readerui.lua:861
+✓ kindleui_aa.lua:194: doc.configurable  ←  frontend/document/credocument.lua:185
+✓ kindleui_aa.lua:208: ui.font  ←  frontend/apps/reader/readerui.lua:363（ReaderUI 登记的模块 font）
+✓ kindleui_aa.lua:209: font.font_face  ←  frontend/apps/reader/modules/readerfont.lua:163
+△ kindleui_aa.lua:211: Screen:getRotationMode  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 25 处
+✓ kindleui_aa.lua:218: Aa:build  ←  kindleui_aa.lua:218
+✓ kindleui_aa.lua:222: self:readState  ←  kindleui_aa.lua:190
+✓ kindleui_aa.lua:223: self.st  ←  kindleui_aa.lua:223
+✓ kindleui_aa.lua:232: self.tab  ←  kindleui_aa.lua:470
+✓ kindleui_aa.lua:233: self:addText  ←  kindleui_aa.lua:171
+✓ kindleui_aa.lua:241: self:buildThemes  ←  kindleui_aa.lua:345
+✓ kindleui_aa.lua:243: self:buildFont  ←  kindleui_aa.lua:286
+✓ kindleui_aa.lua:245: self:buildLayout  ←  kindleui_aa.lua:311
+✓ kindleui_aa.lua:247: self:buildMore  ←  kindleui_aa.lua:399
+✓ kindleui_aa.lua:252: Aa:chevron  ←  kindleui_aa.lua:252
+✓ kindleui_aa.lua:260: Aa:levelRow  ←  kindleui_aa.lua:260
+✓ kindleui_aa.lua:286: Aa:buildFont  ←  kindleui_aa.lua:286
+✓ kindleui_aa.lua:291: self:chevron  ←  kindleui_aa.lua:252
+✓ kindleui_aa.lua:294: self:levelRow  ←  kindleui_aa.lua:260
+✓ kindleui_aa.lua:301: Aa:linesIcon  ←  kindleui_aa.lua:301
+✓ kindleui_aa.lua:311: Aa:buildLayout  ←  kindleui_aa.lua:311
+✓ kindleui_aa.lua:313: U.C_LINE  ←  kindleui_util.lua:20
+✓ kindleui_aa.lua:316: self:linesIcon  ←  kindleui_aa.lua:301
+✓ kindleui_aa.lua:345: Aa:buildThemes  ←  kindleui_aa.lua:345
+✓ kindleui_aa.lua:384: Aa:switch  ←  kindleui_aa.lua:384
+✓ kindleui_aa.lua:399: Aa:buildMore  ←  kindleui_aa.lua:399
+✓ kindleui_aa.lua:408: self:switch  ←  kindleui_aa.lua:384
+✓ kindleui_aa.lua:432: Aa:setMargin  ←  kindleui_aa.lua:432
+✓ kindleui_aa.lua:436: plugin.ui.document  ←  frontend/apps/reader/readerui.lua:861
+✓ kindleui_aa.lua:438: plugin:sendToReader  ←  main.lua:335
+✓ kindleui_aa.lua:438: Event:new  ←  frontend/ui/event.lua:30
+✓ kindleui_aa.lua:441: Aa:setSize  ←  kindleui_aa.lua:441
+✓ kindleui_aa.lua:442: math.min  ←  Lua 标准库
+✓ kindleui_aa.lua:443: self.plugin:sendToReader  ←  main.lua:335
+✓ kindleui_aa.lua:446: Aa:setBold  ←  kindleui_aa.lua:446
+✓ kindleui_aa.lua:451: Aa:setLine  ←  kindleui_aa.lua:451
+✓ kindleui_aa.lua:460: Aa:refresh  ←  kindleui_aa.lua:460
+✓ kindleui_aa.lua:461: self:build  ←  kindleui_aa.lua:218
+✓ kindleui_aa.lua:462: UIManager:setDirty  ←  frontend/ui/uimanager.lua:581
+✓ kindleui_aa.lua:462: U.refreshType  ←  kindleui_util.lua:231
+✓ kindleui_aa.lua:466: Aa:act  ←  kindleui_aa.lua:466
+✓ kindleui_aa.lua:471: self:refresh  ←  kindleui_aa.lua:460
+✓ kindleui_aa.lua:480: self:closeSelf  ←  kindleui_aa.lua:540
+✓ kindleui_aa.lua:481: self.plugin:openStockMenu  ←  main.lua:731
+✓ kindleui_aa.lua:492: self:setSize  ←  kindleui_aa.lua:441
+✓ kindleui_aa.lua:496: self:setBold  ←  kindleui_aa.lua:446
+✓ kindleui_aa.lua:500: self:setMargin  ←  kindleui_aa.lua:432
+✓ kindleui_aa.lua:502: self:setLine  ←  kindleui_aa.lua:451
+✓ kindleui_aa.lua:517: Aa:paintAll  ←  kindleui_aa.lua:517
+✓ kindleui_aa.lua:521: Aa:paintTo  ←  kindleui_aa.lua:521
+✓ kindleui_aa.lua:522: self.paintAll  ←  kindleui_aa.lua:517
+✓ kindleui_aa.lua:524: self.plugin:aaFailSafe  ←  main.lua:854
+✓ kindleui_aa.lua:529: Aa:locateTap  ←  kindleui_aa.lua:529
+✓ kindleui_aa.lua:530: gpos.x  ←  frontend/ui/geometry.lua:55
+✓ kindleui_aa.lua:530: gpos.y  ←  frontend/ui/geometry.lua:56
+✓ kindleui_aa.lua:540: Aa:closeSelf  ←  kindleui_aa.lua:540
+✓ kindleui_aa.lua:542: plugin.aa  ←  main.lua:989
+✓ kindleui_aa.lua:543: plugin.closeAa  ←  main.lua:780
+✓ kindleui_aa.lua:544: logger.warn  ←  frontend/logger.lua:26（日志级别 warn）
+✓ kindleui_aa.lua:546: UIManager:isWidgetShown  ←  frontend/ui/uimanager.lua:803
+✓ kindleui_aa.lua:547: UIManager:close  ←  frontend/ui/uimanager.lua:215
+✓ kindleui_aa.lua:551: Aa:onTapAa  ←  kindleui_aa.lua:551
+✓ kindleui_aa.lua:553: self:locateTap  ←  kindleui_aa.lua:529
+✓ kindleui_aa.lua:555: self:act  ←  kindleui_aa.lua:466
+✓ kindleui_aa.lua:567: Aa:onSwipeAa  ←  kindleui_aa.lua:567
+✓ kindleui_aa.lua:578: Aa:onClose  ←  kindleui_aa.lua:578
+✓ kindleui_aa.lua:584: Aa:onCloseWidget  ←  kindleui_aa.lua:584
+✓ kindleui_aa.lua:592: logger.dbg  ←  frontend/logger.lua:24（日志级别 dbg）
+✓ kindleui_bar.lua:14: Device.screen  ←  frontend/device/generic/device.lua:79
+✓ kindleui_bar.lua:16: InputContainer:extend  ←  frontend/ui/widget/widget.lua:26
+✓ kindleui_bar.lua:49: it.widget:paintTo  ←  frontend/ui/widget/textwidget.lua:338
+△ kindleui_bar.lua:51: bb:paintRect  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 43 处
+✓ kindleui_bar.lua:58: w.free  ←  frontend/ui/widget/imagewidget.lua:600
+✓ kindleui_bar.lua:62: Bar:init  ←  kindleui_bar.lua:62
+△ kindleui_bar.lua:63: Screen:getWidth  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 221 处
+△ kindleui_bar.lua:63: Screen:getHeight  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 150 处
+✓ kindleui_bar.lua:64: self.sw  ←  kindleui_bar.lua（实例字段）
+✓ kindleui_bar.lua:64: self.sh  ←  kindleui_bar.lua:63
+✓ kindleui_bar.lua:65: self.k  ←  kindleui_bar.lua:65
+✓ kindleui_bar.lua:65: U.BASE_W  ←  kindleui_util.lua:16
+✓ kindleui_bar.lua:66: self.dimen  ←  kindleui_bar.lua:66
+✓ kindleui_bar.lua:66: Geom:new  ←  frontend/ui/geometry.lua:37
+✓ kindleui_bar.lua:67: self.status  ←  kindleui_bar.lua（实例字段）
+✓ kindleui_bar.lua:67: self.status_widgets  ←  kindleui_bar.lua（实例字段）
+✓ kindleui_bar.lua:68: self.main  ←  kindleui_bar.lua（实例字段）
+✓ kindleui_bar.lua:68: self.hits  ←  kindleui_bar.lua（实例字段）
+✓ kindleui_bar.lua:68: self.widgets  ←  kindleui_bar.lua（实例字段）
+✓ kindleui_bar.lua:69: self.panel  ←  kindleui_bar.lua（实例字段）
+✓ kindleui_bar.lua:69: self.panel_hits  ←  kindleui_bar.lua（实例字段）
+✓ kindleui_bar.lua:69: self.panel_widgets  ←  kindleui_bar.lua（实例字段）
+✓ kindleui_bar.lua:70: self.panel_dyn  ←  kindleui_bar.lua:70
+✓ kindleui_bar.lua:71: self.top_h  ←  kindleui_bar.lua:199
+✓ kindleui_bar.lua:71: self.bottom_y  ←  kindleui_bar.lua:200
+✓ kindleui_bar.lua:72: self.panel_y  ←  kindleui_bar.lua（实例字段）
+✓ kindleui_bar.lua:72: self.panel_h  ←  kindleui_bar.lua（实例字段）
+✓ kindleui_bar.lua:73: self.ges_events  ←  frontend/ui/widget/container/inputcontainer.lua:59
+✓ kindleui_bar.lua:73: GestureRange:new  ←  frontend/ui/gesturerange.lua:14
+✓ kindleui_bar.lua:81: Device:hasKeys  ←  frontend/device/generic/device.lua:92
+✓ kindleui_bar.lua:82: Device.input  ←  frontend/device/generic/device.lua:285
+✓ kindleui_bar.lua:84: self.key_events  ←  frontend/ui/widget/container/inputcontainer.lua:56
+✓ kindleui_bar.lua:91: Bar:S  ←  kindleui_bar.lua:91
+✓ kindleui_bar.lua:92: math.floor  ←  Lua 标准库
+✓ kindleui_bar.lua:96: Bar:addText  ←  kindleui_bar.lua:96
+✓ kindleui_bar.lua:97: U.text  ←  kindleui_util.lua:115
+✓ kindleui_bar.lua:99: tw:getSize  ←  frontend/ui/widget/textwidget.lua:292
+✓ kindleui_bar.lua:99: <expr>.w  ←  getSize() 返回的 Geom 的字段
+✓ kindleui_bar.lua:106: tw:getBaseline  ←  frontend/ui/widget/textwidget.lua:312
+✓ kindleui_bar.lua:111: Bar:addIcon  ←  kindleui_bar.lua:111
+✓ kindleui_bar.lua:113: icon:getSize  ←  frontend/ui/widget/imagewidget.lua:379
+✓ kindleui_bar.lua:119: U.C_BLACK  ←  kindleui_util.lua:17
+✓ kindleui_bar.lua:121: U.C_WHITE  ←  kindleui_util.lua:18
+✓ kindleui_bar.lua:126: Bar:addBattery  ←  kindleui_bar.lua:126
+✓ kindleui_bar.lua:127: math.max  ←  Lua 标准库
+✓ kindleui_bar.lua:127: self:S  ←  kindleui_bar.lua:91
+✓ kindleui_bar.lua:137: math.min  ←  Lua 标准库
+✓ kindleui_bar.lua:154: Bar:buildStatus  ←  kindleui_bar.lua:154
+✓ kindleui_bar.lua:164: self:addText  ←  kindleui_bar.lua:96
+✓ kindleui_bar.lua:168: U.icon  ←  kindleui_util.lua:168
+✓ kindleui_bar.lua:171: self:addIcon  ←  kindleui_bar.lua:111
+✓ kindleui_bar.lua:173: self:addBattery  ←  kindleui_bar.lua:126
+✓ kindleui_bar.lua:190: Bar:build  ←  kindleui_bar.lua:190
+✓ kindleui_bar.lua:191: self.plugin  ←  kindleui_bar.lua:18
+✓ kindleui_bar.lua:192: plugin:collectState  ←  main.lua:598
+✓ kindleui_bar.lua:196: self:buildStatus  ←  kindleui_bar.lua:154
+✓ kindleui_bar.lua:204: U.C_LINE  ←  kindleui_util.lua:20
+✓ kindleui_bar.lua:269: U.C_GRAY7  ←  kindleui_util.lua:21
+✓ kindleui_bar.lua:295: math.abs  ←  Lua 标准库
+✓ kindleui_bar.lua:303: Bar:buildPanel  ←  kindleui_bar.lua:303
+✓ kindleui_bar.lua:308: self.auto_box  ←  kindleui_bar.lua:308
+✓ kindleui_bar.lua:309: self.fl_row  ←  kindleui_bar.lua:309
+✓ kindleui_bar.lua:310: self.plugin:panelState  ←  main.lua:587
+✓ kindleui_bar.lua:311: self.ps  ←  kindleui_bar.lua:311
+✓ kindleui_bar.lua:397: self:buildPanelDyn  ←  kindleui_bar.lua:402
+✓ kindleui_bar.lua:402: Bar:buildPanelDyn  ←  kindleui_bar.lua:402
+✓ kindleui_bar.lua:428: Bar:togglePanel  ←  kindleui_bar.lua:428
+✓ kindleui_bar.lua:429: self.panel_open  ←  kindleui_bar.lua:430
+✓ kindleui_bar.lua:432: self:buildPanel  ←  kindleui_bar.lua:303
+✓ kindleui_bar.lua:435: UIManager:setDirty  ←  frontend/ui/uimanager.lua:581
+✓ kindleui_bar.lua:435: U.refreshType  ←  kindleui_util.lua:231
+✓ kindleui_bar.lua:440: Bar:refreshPanel  ←  kindleui_bar.lua:440
+✓ kindleui_bar.lua:442: self.plugin:collectState  ←  main.lua:598
+✓ kindleui_bar.lua:448: Bar:refreshStatus  ←  kindleui_bar.lua:448
+✓ kindleui_bar.lua:455: Bar:refreshBrightness  ←  kindleui_bar.lua:455
+✓ kindleui_bar.lua:464: Bar:refreshAuto  ←  kindleui_bar.lua:464
+✓ kindleui_bar.lua:476: Bar:paintAll  ←  kindleui_bar.lua:476
+✓ kindleui_bar.lua:486: Bar:paintTo  ←  kindleui_bar.lua:486
+✓ kindleui_bar.lua:487: self.paintAll  ←  kindleui_bar.lua:476
+✓ kindleui_bar.lua:489: self.plugin:failSafe  ←  main.lua:314
+✓ kindleui_bar.lua:503: Bar:locateTap  ←  kindleui_bar.lua:503
+✓ kindleui_bar.lua:504: gpos.x  ←  frontend/ui/geometry.lua:55
+✓ kindleui_bar.lua:504: gpos.y  ←  frontend/ui/geometry.lua:56
+✓ kindleui_bar.lua:517: Bar:closeSelf  ←  kindleui_bar.lua:517
+✓ kindleui_bar.lua:519: plugin.bar  ←  main.lua:286
+✓ kindleui_bar.lua:520: plugin.closeBar  ←  main.lua:301
+✓ kindleui_bar.lua:521: logger.warn  ←  frontend/logger.lua:26（日志级别 warn）
+✓ kindleui_bar.lua:523: UIManager:isWidgetShown  ←  frontend/ui/uimanager.lua:803
+✓ kindleui_bar.lua:524: UIManager:close  ←  frontend/ui/uimanager.lua:215
+✓ kindleui_bar.lua:528: Bar:onTapBar  ←  kindleui_bar.lua:528
+✓ kindleui_bar.lua:529: self.pan_from  ←  kindleui_bar.lua（实例字段）
+✓ kindleui_bar.lua:529: self.pan_cell  ←  kindleui_bar.lua:580
+✓ kindleui_bar.lua:531: self:locateTap  ←  kindleui_bar.lua:503
+✓ kindleui_bar.lua:533: self.plugin:doAction  ←  main.lua:1002
+✓ kindleui_bar.lua:535: self:closeSelf  ←  kindleui_bar.lua:517
+✓ kindleui_bar.lua:544: Bar:onSwipeBar  ←  kindleui_bar.lua:544
+✓ kindleui_bar.lua:547: self:inBrightnessRow  ←  kindleui_bar.lua:564
+✓ kindleui_bar.lua:548: self:slideBrightness  ←  kindleui_bar.lua:571
+✓ kindleui_bar.lua:548: ges.end_pos.x  ←  frontend/ui/geometry.lua:55
+✓ kindleui_bar.lua:564: Bar:inBrightnessRow  ←  kindleui_bar.lua:564
+✓ kindleui_bar.lua:571: Bar:slideBrightness  ←  kindleui_bar.lua:571
+✓ kindleui_bar.lua:587: Bar:onPanBar  ←  kindleui_bar.lua:587
+✓ kindleui_bar.lua:588: self.pan_broken  ←  kindleui_bar.lua:599
+✓ kindleui_bar.lua:592: sp.x  ←  frontend/ui/geometry.lua:55
+✓ kindleui_bar.lua:592: sp.y  ←  frontend/ui/geometry.lua:56
+✓ kindleui_bar.lua:596: ges.pos.x  ←  frontend/ui/geometry.lua:55
+✓ kindleui_bar.lua:606: Bar:onPanReleaseBar  ←  kindleui_bar.lua:606
+✓ kindleui_bar.lua:620: Bar:onClose  ←  kindleui_bar.lua:620
+✓ kindleui_bar.lua:626: Bar:onKuiNextPage  ←  kindleui_bar.lua:626
+✓ kindleui_bar.lua:628: self.plugin:sendToReader  ←  main.lua:335
+✓ kindleui_bar.lua:628: Event:new  ←  frontend/ui/event.lua:30
+✓ kindleui_bar.lua:632: Bar:onKuiPrevPage  ←  kindleui_bar.lua:632
+✓ kindleui_bar.lua:639: Bar:onHoldPanBar  ←  kindleui_bar.lua:639
+✓ kindleui_bar.lua:640: self:onPanBar  ←  kindleui_bar.lua:587
+✓ kindleui_bar.lua:643: Bar:onHoldReleaseBar  ←  kindleui_bar.lua:643
+✓ kindleui_bar.lua:644: self:onPanReleaseBar  ←  kindleui_bar.lua:606
+✓ kindleui_bar.lua:648: Bar:onCloseWidget  ←  kindleui_bar.lua:648
+✓ kindleui_bar.lua:660: logger.dbg  ←  frontend/logger.lua:24（日志级别 dbg）
+✓ kindleui_goto.lua:25: Device.screen  ←  frontend/device/generic/device.lua:79
+✓ kindleui_goto.lua:27: InputContainer:extend  ←  frontend/ui/widget/widget.lua:26
+△ kindleui_goto.lua:37: Blitbuffer.COLOR_GRAY_B  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 2 处
+△ kindleui_goto.lua:37: Blitbuffer.COLOR_LIGHT_GRAY  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 19 处
+✓ kindleui_goto.lua:37: U.C_LINE  ←  kindleui_util.lua:20
+✓ kindleui_goto.lua:62: it.widget:paintTo  ←  frontend/ui/widget/textwidget.lua:338
+△ kindleui_goto.lua:64: bb:paintRect  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 43 处
+✓ kindleui_goto.lua:71: w.free  ←  frontend/ui/widget/imagewidget.lua:600
+✓ kindleui_goto.lua:77: math.max  ←  Lua 标准库
+✓ kindleui_goto.lua:77: math.abs  ←  Lua 标准库
+✓ kindleui_goto.lua:79: math.floor  ←  Lua 标准库
+✓ kindleui_goto.lua:81: U.C_BLACK  ←  kindleui_util.lua:17
+✓ kindleui_goto.lua:97: <expr>:gsub  ←  字符串方法
+✓ kindleui_goto.lua:98: s:gmatch  ←  字符串方法
+✓ kindleui_goto.lua:104: Goto:init  ←  kindleui_goto.lua:104
+△ kindleui_goto.lua:105: Screen:getWidth  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 221 处
+△ kindleui_goto.lua:105: Screen:getHeight  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 150 处
+✓ kindleui_goto.lua:106: self.sw  ←  kindleui_goto.lua（实例字段）
+✓ kindleui_goto.lua:106: self.sh  ←  kindleui_goto.lua:105
+✓ kindleui_goto.lua:107: self.k  ←  kindleui_goto.lua:107
+✓ kindleui_goto.lua:107: U.BASE_W  ←  kindleui_util.lua:16
+✓ kindleui_goto.lua:108: self.dimen  ←  kindleui_goto.lua:108
+✓ kindleui_goto.lua:108: Geom:new  ←  frontend/ui/geometry.lua:37
+✓ kindleui_goto.lua:109: self.list  ←  kindleui_goto.lua（实例字段）
+✓ kindleui_goto.lua:109: self.hits  ←  kindleui_goto.lua（实例字段）
+✓ kindleui_goto.lua:109: self.widgets  ←  kindleui_goto.lua（实例字段）
+✓ kindleui_goto.lua:110: self.loc_cache  ←  kindleui_goto.lua（实例字段）
+✓ kindleui_goto.lua:110: self.note_cache  ←  kindleui_goto.lua（实例字段）
+✓ kindleui_goto.lua:111: self.frame  ←  kindleui_goto.lua:111
+✓ kindleui_goto.lua:112: self.ges_events  ←  frontend/ui/widget/container/inputcontainer.lua:59
+✓ kindleui_goto.lua:112: GestureRange:new  ←  frontend/ui/gesturerange.lua:14
+✓ kindleui_goto.lua:114: Device:hasKeys  ←  frontend/device/generic/device.lua:92
+✓ kindleui_goto.lua:115: Device.input  ←  frontend/device/generic/device.lua:285
+✓ kindleui_goto.lua:117: self.key_events  ←  frontend/ui/widget/container/inputcontainer.lua:56
+✓ kindleui_goto.lua:124: Goto:S  ←  kindleui_goto.lua:124
+✓ kindleui_goto.lua:129: Goto:addText  ←  kindleui_goto.lua:129
+✓ kindleui_goto.lua:130: U.text  ←  kindleui_util.lua:115
+✓ kindleui_goto.lua:132: tw:getSize  ←  frontend/ui/widget/textwidget.lua:292
+✓ kindleui_goto.lua:132: <expr>.w  ←  getSize() 返回的 Geom 的字段
+✓ kindleui_goto.lua:139: tw:getBaseline  ←  frontend/ui/widget/textwidget.lua:312
+✓ kindleui_goto.lua:150: Goto:nativeLoc  ←  kindleui_goto.lua:150
+✓ kindleui_goto.lua:151: self.plugin  ←  kindleui_goto.lua:29
+✓ kindleui_goto.lua:152: plugin.loc  ←  main.lua:230
+✓ kindleui_goto.lua:153: plugin.ui  ←  frontend/apps/reader/readerui.lua（ReaderUI 建插件实例时传进来的 ui）
+✓ kindleui_goto.lua:153: plugin.ui.rolling  ←  frontend/apps/reader/readerui.lua:382（ReaderUI 登记的模块 rolling）
+✓ kindleui_goto.lua:155: Loc.rawML  ←  kindleui_loc.lua:19
+✓ kindleui_goto.lua:157: Loc.kindlePos  ←  kindleui_loc.lua:37
+✓ kindleui_goto.lua:159: kp.SHIFT  ←  kindlepos.lua:4
+✓ kindleui_goto.lua:160: math.min  ←  Lua 标准库
+✓ kindleui_goto.lua:163: kp.page_snippets  ←  kindlepos.lua:157
+✓ kindleui_goto.lua:166: kp.find_pos  ←  kindlepos.lua:140
+✓ kindleui_goto.lua:179: raw:sub  ←  字符串方法
+✓ kindleui_goto.lua:181: string.gmatch  ←  Lua 标准库
+✓ kindleui_goto.lua:189: Loc.LOC_BYTES  ←  kindleui_loc.lua:11
+✓ kindleui_goto.lua:195: Goto:tocText  ←  kindleui_goto.lua:195
+✓ kindleui_goto.lua:197: plugin.ui.document  ←  frontend/apps/reader/readerui.lua:861
+✓ kindleui_goto.lua:198: doc.getPageXPointer  ←  frontend/document/credocument.lua:888
+✓ kindleui_goto.lua:198: doc.getTextFromXPointers  ←  frontend/document/credocument.lua:977
+✓ kindleui_goto.lua:200: doc:getPageXPointer  ←  frontend/document/credocument.lua:888
+✓ kindleui_goto.lua:202: doc:getTextFromXPointers  ←  frontend/document/credocument.lua:977
+✓ kindleui_goto.lua:206: doc.getTextFromXPointer  ←  frontend/document/credocument.lua:971
+✓ kindleui_goto.lua:207: doc:getTextFromXPointer  ←  frontend/document/credocument.lua:971
+✓ kindleui_goto.lua:214: Goto:tocNumber  ←  kindleui_goto.lua:214
+✓ kindleui_goto.lua:219: self.tocText  ←  kindleui_goto.lua:195
+✓ kindleui_goto.lua:220: self:nativeLoc  ←  kindleui_goto.lua:150
+✓ kindleui_goto.lua:225: logger.warn  ←  frontend/logger.lua:26（日志级别 warn）
+✓ kindleui_goto.lua:234: Goto:build  ←  kindleui_goto.lua:234
+✓ kindleui_goto.lua:238: self.scroll  ←  kindleui_goto.lua:238
+✓ kindleui_goto.lua:240: self:S  ←  kindleui_goto.lua:124
+✓ kindleui_goto.lua:257: U.C_WHITE  ←  kindleui_util.lua:18
+✓ kindleui_goto.lua:261: self.inner  ←  kindleui_goto.lua:261
+✓ kindleui_goto.lua:264: self:addText  ←  kindleui_goto.lua:129
+✓ kindleui_goto.lua:274: self.tab  ←  kindleui_goto.lua:627
+✓ kindleui_goto.lua:288: self:buildNotes  ←  kindleui_goto.lua:442
+✓ kindleui_goto.lua:290: self:buildToc  ←  kindleui_goto.lua:313
+✓ kindleui_goto.lua:295: Goto:addScrollbar  ←  kindleui_goto.lua:295
+✓ kindleui_goto.lua:313: Goto:buildToc  ←  kindleui_goto.lua:313
+✓ kindleui_goto.lua:339: ui.toc  ←  frontend/apps/reader/readerui.lua:188（ReaderUI 登记的模块 toc）
+✓ kindleui_goto.lua:339: ui.toc:fillToc  ←  frontend/apps/reader/modules/readertoc.lua:159
+✓ kindleui_goto.lua:340: ui.toc.toc  ←  frontend/apps/reader/modules/readertoc.lua:103
+✓ kindleui_goto.lua:343: plugin.position  ←  main.lua:341
+✓ kindleui_goto.lua:345: ui:getCurrentPage  ←  frontend/apps/reader/readerui.lua:1000
+✓ kindleui_goto.lua:346: ui.document  ←  frontend/apps/reader/readerui.lua:861
+✓ kindleui_goto.lua:347: doc:getPageCount  ←  frontend/document/credocument.lua:381
+✓ kindleui_goto.lua:350: ui.toc:getTocIndexByPage  ←  frontend/apps/reader/modules/readertoc.lua:382
+✓ kindleui_goto.lua:353: self.toc_first  ←  kindleui_goto.lua:354
+✓ kindleui_goto.lua:358: self.toc_items  ←  kindleui_goto.lua:358
+✓ kindleui_goto.lua:365: self:tocNumber  ←  kindleui_goto.lua:214
+✓ kindleui_goto.lua:379: self:addScrollbar  ←  kindleui_goto.lua:295
+✓ kindleui_goto.lua:390: table.concat  ←  Lua 标准库
+✓ kindleui_goto.lua:408: Goto:noteHeader  ←  kindleui_goto.lua:408
+✓ kindleui_goto.lua:416: ui.rolling  ←  frontend/apps/reader/readerui.lua:382（ReaderUI 登记的模块 rolling）
+✓ kindleui_goto.lua:417: doc:getPageFromXPointer  ←  frontend/document/credocument.lua:900
+✓ kindleui_goto.lua:424: string.format  ←  Lua 标准库
+✓ kindleui_goto.lua:431: ui.toc:getTocTitleByPage  ←  frontend/apps/reader/modules/readertoc.lua:445
+✓ kindleui_goto.lua:442: Goto:buildNotes  ←  kindleui_goto.lua:442
+✓ kindleui_goto.lua:467: ui.annotation  ←  frontend/apps/reader/readerui.lua:200（ReaderUI 登记的模块 annotation）
+✓ kindleui_goto.lua:467: ui.annotation.annotations  ←  frontend/apps/reader/modules/readerannotation.lua:138
+✓ kindleui_goto.lua:470: self.note_items  ←  kindleui_goto.lua:470
+✓ kindleui_goto.lua:473: self.note_anchored  ←  kindleui_goto.lua:474
+✓ kindleui_goto.lua:483: self.note_first  ←  kindleui_goto.lua:486
+✓ kindleui_goto.lua:501: self:noteHeader  ←  kindleui_goto.lua:408
+✓ kindleui_goto.lua:539: Goto:paintAll  ←  kindleui_goto.lua:539
+✓ kindleui_goto.lua:543: Goto:paintTo  ←  kindleui_goto.lua:543
+✓ kindleui_goto.lua:544: self.paintAll  ←  kindleui_goto.lua:539
+✓ kindleui_goto.lua:546: self.plugin:gotoFailSafe  ←  main.lua:875
+✓ kindleui_goto.lua:551: Goto:rebuild  ←  kindleui_goto.lua:551
+✓ kindleui_goto.lua:552: self:build  ←  kindleui_goto.lua:234
+✓ kindleui_goto.lua:554: UIManager:setDirty  ←  frontend/ui/uimanager.lua:581
+✓ kindleui_goto.lua:554: U.refreshType  ←  kindleui_util.lua:231
+✓ kindleui_goto.lua:558: Goto:turn  ←  kindleui_goto.lua:558
+✓ kindleui_goto.lua:567: self:rebuild  ←  kindleui_goto.lua:551
+✓ kindleui_goto.lua:574: Goto:closeSelf  ←  kindleui_goto.lua:574
+✓ kindleui_goto.lua:576: plugin.goto_dlg  ←  kindleui_goto.lua（实例字段）
+✓ kindleui_goto.lua:577: plugin.closeGoto  ←  main.lua:784
+✓ kindleui_goto.lua:580: UIManager:isWidgetShown  ←  frontend/ui/uimanager.lua:803
+✓ kindleui_goto.lua:581: UIManager:close  ←  frontend/ui/uimanager.lua:215
+✓ kindleui_goto.lua:588: Goto:jumpToc  ←  kindleui_goto.lua:588
+✓ kindleui_goto.lua:592: plugin.ui.link  ←  frontend/apps/reader/readerui.lua:160（ReaderUI 登记的模块 link）
+✓ kindleui_goto.lua:593: self:closeSelf  ←  kindleui_goto.lua:574
+✓ kindleui_goto.lua:594: link:addCurrentLocationToStack  ←  frontend/apps/reader/modules/readerlink.lua:791
+✓ kindleui_goto.lua:596: plugin:sendToReader  ←  main.lua:335
+✓ kindleui_goto.lua:596: Event:new  ←  frontend/ui/event.lua:30
+✓ kindleui_goto.lua:604: Goto:jumpNote  ←  kindleui_goto.lua:604
+✓ kindleui_goto.lua:609: ui.link  ←  frontend/apps/reader/readerui.lua:160（ReaderUI 登记的模块 link）
+✓ kindleui_goto.lua:612: ui.paging  ←  frontend/apps/reader/readerui.lua:297（ReaderUI 登记的模块 paging）
+✓ kindleui_goto.lua:620: Goto:doHit  ←  kindleui_goto.lua:620
+✓ kindleui_goto.lua:631: self:turn  ←  kindleui_goto.lua:558
+✓ kindleui_goto.lua:639: self:jumpToc  ←  kindleui_goto.lua:588
+✓ kindleui_goto.lua:641: self:jumpNote  ←  kindleui_goto.lua:604
+✓ kindleui_goto.lua:646: Goto:inFrame  ←  kindleui_goto.lua:646
+✓ kindleui_goto.lua:648: gpos.x  ←  frontend/ui/geometry.lua:55
+✓ kindleui_goto.lua:648: gpos.y  ←  frontend/ui/geometry.lua:56
+✓ kindleui_goto.lua:651: Goto:onTapGoto  ←  kindleui_goto.lua:651
+✓ kindleui_goto.lua:656: self:doHit  ←  kindleui_goto.lua:620
+✓ kindleui_goto.lua:657: self:inFrame  ←  kindleui_goto.lua:646
+✓ kindleui_goto.lua:669: Goto:onSwipeGoto  ←  kindleui_goto.lua:669
+✓ kindleui_goto.lua:689: Goto:onClose  ←  kindleui_goto.lua:689
+✓ kindleui_goto.lua:695: Goto:onKuiGotoNext  ←  kindleui_goto.lua:695
+✓ kindleui_goto.lua:696: self.turn  ←  kindleui_goto.lua:558
+✓ kindleui_goto.lua:701: Goto:onKuiGotoPrev  ←  kindleui_goto.lua:701
+✓ kindleui_goto.lua:708: Goto:onCloseWidget  ←  kindleui_goto.lua:708
+✓ kindleui_goto.lua:716: logger.dbg  ←  frontend/logger.lua:24（日志级别 dbg）
+✓ kindleui_loc.lua:20: self.raw  ←  kindleui_loc.lua:21
+✓ kindleui_loc.lua:22: self.ui  ←  frontend/apps/reader/readerui.lua（ReaderUI 建插件实例时传进来的 ui）
+✓ kindleui_loc.lua:22: self.ui.document  ←  frontend/apps/reader/readerui.lua:861
+✓ kindleui_loc.lua:23: doc._azw_info  ←  azwreader.koplugin/azw3document.lua（只有它打开的 AZW3 才有；代码里判了空）
+✓ kindleui_loc.lua:25: html:match  ←  字符串方法
+✓ kindleui_loc.lua:27: io.open  ←  Lua 标准库
+✓ kindleui_loc.lua:29: f:read  ←  文件句柄方法
+✓ kindleui_loc.lua:30: f:close  ←  文件句柄方法
+✓ kindleui_loc.lua:38: self.kp  ←  kindleui_loc.lua:41
+✓ kindleui_loc.lua:40: kp.page_snippets  ←  kindlepos.lua:157
+✓ kindleui_loc.lua:40: kp.find_pos  ←  kindlepos.lua:140
+✓ kindleui_loc.lua:44: logger.info  ←  frontend/logger.lua:25（日志级别 info）
+✓ kindleui_loc.lua:53: doc.getXPointer  ←  frontend/document/credocument.lua:884
+✓ kindleui_loc.lua:53: doc.getPageXPointer  ←  frontend/document/credocument.lua:888
+✓ kindleui_loc.lua:53: doc.getTextFromXPointers  ←  frontend/document/credocument.lua:977
+✓ kindleui_loc.lua:54: doc:getXPointer  ←  frontend/document/credocument.lua:884
+✓ kindleui_loc.lua:58: doc:getPageXPointer  ←  frontend/document/credocument.lua:888
+✓ kindleui_loc.lua:60: doc:getTextFromXPointers  ←  frontend/document/credocument.lua:977
+✓ kindleui_loc.lua:64: doc.getTextFromXPointer  ←  frontend/document/credocument.lua:971
+✓ kindleui_loc.lua:65: doc:getTextFromXPointer  ←  frontend/document/credocument.lua:971
+✓ kindleui_loc.lua:73: math.max  ←  Lua 标准库
+✓ kindleui_loc.lua:73: math.floor  ←  Lua 标准库
+✓ kindleui_loc.lua:78: raw:find  ←  字符串方法
+✓ kindleui_loc.lua:80: math.abs  ←  Lua 标准库
+✓ kindleui_loc.lua:90: self:pageText  ←  kindleui_loc.lua:51
+✓ kindleui_loc.lua:96: self.last_idx  ←  kindleui_loc.lua（实例字段）
+✓ kindleui_loc.lua:96: self.last_pages  ←  kindleui_loc.lua（实例字段）
+✓ kindleui_loc.lua:96: self.last_page  ←  kindleui_loc.lua（实例字段）
+✓ kindleui_loc.lua:105: kp.SHIFT  ←  kindlepos.lua:4
+✓ kindleui_loc.lua:120: ui.document  ←  frontend/apps/reader/readerui.lua:861
+✓ kindleui_loc.lua:122: ui:getCurrentPage  ←  frontend/apps/reader/readerui.lua:1000
+✓ kindleui_loc.lua:122: doc:getPageCount  ←  frontend/document/credocument.lua:381
+✓ kindleui_loc.lua:124: self.c_page  ←  kindleui_loc.lua（实例字段）
+✓ kindleui_loc.lua:124: self.c_pages  ←  kindleui_loc.lua（实例字段）
+✓ kindleui_loc.lua:124: self.c_res  ←  kindleui_loc.lua（实例字段）
+✓ kindleui_loc.lua:127: math.min  ←  Lua 标准库
+✓ kindleui_loc.lua:128: ui.rolling  ←  frontend/apps/reader/readerui.lua:382（ReaderUI 登记的模块 rolling）
+✓ kindleui_loc.lua:128: self:rawML  ←  kindleui_loc.lua:19
+✓ kindleui_loc.lua:129: self:kindlePos  ←  kindleui_loc.lua:37
+✓ kindleui_loc.lua:132: self.locate  ←  kindleui_loc.lua:89
+✓ kindleui_loc.lua:134: logger.warn  ←  frontend/logger.lua:26（日志级别 warn）
+✓ kindleui_more.lua:31: Device.screen  ←  frontend/device/generic/device.lua:79
+✓ kindleui_more.lua:33: InputContainer:extend  ←  frontend/ui/widget/widget.lua:26
+△ kindleui_more.lua:40: Blitbuffer.COLOR_GRAY_5  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 4 处
+✓ kindleui_more.lua:40: U.C_BLACK  ←  kindleui_util.lua:17
+△ kindleui_more.lua:41: Blitbuffer.COLOR_GRAY  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 15 处
+✓ kindleui_more.lua:41: U.C_LINE  ←  kindleui_util.lua:20
+✓ kindleui_more.lua:79: it.widget:paintTo  ←  frontend/ui/widget/textwidget.lua:338
+△ kindleui_more.lua:81: bb:paintRect  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 43 处
+✓ kindleui_more.lua:88: w.free  ←  frontend/ui/widget/imagewidget.lua:600
+✓ kindleui_more.lua:101: More:init  ←  kindleui_more.lua:101
+△ kindleui_more.lua:102: Screen:getWidth  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 221 处
+△ kindleui_more.lua:102: Screen:getHeight  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 150 处
+✓ kindleui_more.lua:103: self.sw  ←  kindleui_more.lua（实例字段）
+✓ kindleui_more.lua:103: self.sh  ←  kindleui_more.lua:102
+✓ kindleui_more.lua:104: self.k  ←  kindleui_more.lua:104
+✓ kindleui_more.lua:104: U.BASE_W  ←  kindleui_util.lua:16
+✓ kindleui_more.lua:105: self.dimen  ←  kindleui_more.lua:105
+✓ kindleui_more.lua:105: Geom:new  ←  frontend/ui/geometry.lua:37
+✓ kindleui_more.lua:106: self.list  ←  kindleui_more.lua（实例字段）
+✓ kindleui_more.lua:106: self.hits  ←  kindleui_more.lua（实例字段）
+✓ kindleui_more.lua:106: self.widgets  ←  kindleui_more.lua（实例字段）
+✓ kindleui_more.lua:107: self.field  ←  kindleui_more.lua:107
+✓ kindleui_more.lua:107: self.kind  ←  kindleui_more.lua:36
+✓ kindleui_more.lua:108: self.frame  ←  kindleui_more.lua:108
+✓ kindleui_more.lua:109: self.refresh_region  ←  kindleui_more.lua:109
+✓ kindleui_more.lua:110: self.ges_events  ←  frontend/ui/widget/container/inputcontainer.lua:59
+✓ kindleui_more.lua:110: GestureRange:new  ←  frontend/ui/gesturerange.lua:14
+✓ kindleui_more.lua:112: Device:hasKeys  ←  frontend/device/generic/device.lua:92
+✓ kindleui_more.lua:113: Device.input  ←  frontend/device/generic/device.lua:285
+✓ kindleui_more.lua:115: self.key_events  ←  frontend/ui/widget/container/inputcontainer.lua:56
+✓ kindleui_more.lua:122: More:S  ←  kindleui_more.lua:122
+✓ kindleui_more.lua:123: math.floor  ←  Lua 标准库
+✓ kindleui_more.lua:127: More:addText  ←  kindleui_more.lua:127
+✓ kindleui_more.lua:128: U.text  ←  kindleui_util.lua:115
+✓ kindleui_more.lua:130: tw:getBaseline  ←  frontend/ui/widget/textwidget.lua:312
+✓ kindleui_more.lua:131: tw:getSize  ←  frontend/ui/widget/textwidget.lua:292
+✓ kindleui_more.lua:131: <expr>.w  ←  getSize() 返回的 Geom 的字段
+✓ kindleui_more.lua:134: More:build  ←  kindleui_more.lua:134
+✓ kindleui_more.lua:138: self.bm_items  ←  kindleui_more.lua:138
+✓ kindleui_more.lua:140: self:buildBookmark  ←  kindleui_more.lua:290
+✓ kindleui_more.lua:142: self:buildMenu  ←  kindleui_more.lua:148
+✓ kindleui_more.lua:148: More:buildMenu  ←  kindleui_more.lua:148
+✓ kindleui_more.lua:150: self:S  ←  kindleui_more.lua:122
+✓ kindleui_more.lua:152: math.max  ←  Lua 标准库
+✓ kindleui_more.lua:156: math.min  ←  Lua 标准库
+✓ kindleui_more.lua:162: U.C_WHITE  ←  kindleui_util.lua:18
+✓ kindleui_more.lua:169: self:addText  ←  kindleui_more.lua:127
+✓ kindleui_more.lua:180: More:itemPage  ←  kindleui_more.lua:180
+✓ kindleui_more.lua:181: self.plugin  ←  kindleui_more.lua:35
+✓ kindleui_more.lua:182: plugin.ui  ←  frontend/apps/reader/readerui.lua（ReaderUI 建插件实例时传进来的 ui）
+✓ kindleui_more.lua:184: ui.rolling  ←  frontend/apps/reader/readerui.lua:382（ReaderUI 登记的模块 rolling）
+✓ kindleui_more.lua:185: ui.document  ←  frontend/apps/reader/readerui.lua:861
+✓ kindleui_more.lua:185: doc:getPageFromXPointer  ←  frontend/document/credocument.lua:900
+✓ kindleui_more.lua:195: More:bookmarkLabel  ←  kindleui_more.lua:195
+✓ kindleui_more.lua:202: Goto.tocText  ←  kindleui_goto.lua:195
+✓ kindleui_more.lua:203: Goto.nativeLoc  ←  kindleui_goto.lua:150
+✓ kindleui_more.lua:206: string.format  ←  Lua 标准库
+✓ kindleui_more.lua:208: logger.warn  ←  frontend/logger.lua:26（日志级别 warn）
+✓ kindleui_more.lua:214: ui.toc  ←  frontend/apps/reader/readerui.lua:188（ReaderUI 登记的模块 toc）
+✓ kindleui_more.lua:214: ui.toc:getTocTitleByPage  ←  frontend/apps/reader/modules/readertoc.lua:445
+✓ kindleui_more.lua:225: More:otherBookmarks  ←  kindleui_more.lua:225
+✓ kindleui_more.lua:229: ui.annotation  ←  frontend/apps/reader/readerui.lua:200（ReaderUI 登记的模块 annotation）
+✓ kindleui_more.lua:229: ui.annotation.annotations  ←  frontend/apps/reader/modules/readerannotation.lua:138
+✓ kindleui_more.lua:233: self:itemPage  ←  kindleui_more.lua:180
+✓ kindleui_more.lua:244: More:addRibbon  ←  kindleui_more.lua:244
+✓ kindleui_more.lua:275: More:addRound  ←  kindleui_more.lua:275
+✓ kindleui_more.lua:279: math.sqrt  ←  Lua 标准库
+✓ kindleui_more.lua:290: More:buildBookmark  ←  kindleui_more.lua:290
+✓ kindleui_more.lua:298: ui.bookmark  ←  frontend/apps/reader/readerui.lua:194（ReaderUI 登记的模块 bookmark）
+✓ kindleui_more.lua:298: ui.bookmark:isPageBookmarked  ←  frontend/apps/reader/modules/readerbookmark.lua:423
+✓ kindleui_more.lua:300: self.marked  ←  kindleui_more.lua:300
+✓ kindleui_more.lua:301: plugin.position  ←  main.lua:341
+✓ kindleui_more.lua:304: ui:getCurrentPage  ←  frontend/apps/reader/readerui.lua:1000
+✓ kindleui_more.lua:305: doc:getPageCount  ←  frontend/document/credocument.lua:381
+✓ kindleui_more.lua:321: self.otherBookmarks  ←  kindleui_more.lua:225
+✓ kindleui_more.lua:328: self:addRibbon  ←  kindleui_more.lua:244
+✓ kindleui_more.lua:369: self:addRound  ←  kindleui_more.lua:275
+✓ kindleui_more.lua:380: self:bookmarkLabel  ←  kindleui_more.lua:195
+✓ kindleui_more.lua:392: More:paintAll  ←  kindleui_more.lua:392
+✓ kindleui_more.lua:396: More:fail  ←  kindleui_more.lua:396
+✓ kindleui_more.lua:399: plugin:bookmarkFailSafe  ←  main.lua:977
+✓ kindleui_more.lua:401: plugin:moreFailSafe  ←  main.lua:897
+✓ kindleui_more.lua:405: More:paintTo  ←  kindleui_more.lua:405
+✓ kindleui_more.lua:406: self.paintAll  ←  kindleui_more.lua:392
+✓ kindleui_more.lua:408: self:fail  ←  kindleui_more.lua:396
+✓ kindleui_more.lua:415: More:closeSelf  ←  kindleui_more.lua:415
+✓ kindleui_more.lua:418: plugin.closeLayer  ←  main.lua:773
+✓ kindleui_more.lua:421: UIManager:isWidgetShown  ←  frontend/ui/uimanager.lua:803
+✓ kindleui_more.lua:422: UIManager:close  ←  frontend/ui/uimanager.lua:215
+✓ kindleui_more.lua:422: U.refreshType  ←  kindleui_util.lua:231
+✓ kindleui_more.lua:424: plugin.bar  ←  main.lua:286
+✓ kindleui_more.lua:425: plugin.closeBar  ←  main.lua:301
+✓ kindleui_more.lua:434: More:jumpBookmark  ←  kindleui_more.lua:434
+✓ kindleui_more.lua:439: ui.link  ←  frontend/apps/reader/readerui.lua:160（ReaderUI 登记的模块 link）
+✓ kindleui_more.lua:440: self:closeSelf  ←  kindleui_more.lua:415
+✓ kindleui_more.lua:441: link:addCurrentLocationToStack  ←  frontend/apps/reader/modules/readerlink.lua:791
+✓ kindleui_more.lua:442: ui.bookmark:gotoBookmark  ←  frontend/apps/reader/modules/readerbookmark.lua:505
+✓ kindleui_more.lua:445: More:doHit  ←  kindleui_more.lua:445
+✓ kindleui_more.lua:450: plugin:doMoreAction  ←  main.lua:936
+✓ kindleui_more.lua:453: plugin:toggleBookmark  ←  main.lua:957
+✓ kindleui_more.lua:455: self:jumpBookmark  ←  kindleui_more.lua:434
+✓ kindleui_more.lua:460: More:inFrame  ←  kindleui_more.lua:460
+✓ kindleui_more.lua:462: gpos.x  ←  frontend/ui/geometry.lua:55
+✓ kindleui_more.lua:462: gpos.y  ←  frontend/ui/geometry.lua:56
+✓ kindleui_more.lua:465: More:onTapMore  ←  kindleui_more.lua:465
+✓ kindleui_more.lua:470: self:doHit  ←  kindleui_more.lua:445
+✓ kindleui_more.lua:471: self:inFrame  ←  kindleui_more.lua:460
+✓ kindleui_more.lua:482: More:onSwipeMore  ←  kindleui_more.lua:482
+✓ kindleui_more.lua:495: More:onClose  ←  kindleui_more.lua:495
+✓ kindleui_more.lua:496: self.closeSelf  ←  kindleui_more.lua:415
+✓ kindleui_more.lua:502: More:onKuiMoreNext  ←  kindleui_more.lua:502
+✓ kindleui_more.lua:505: self.plugin:sendToReader  ←  main.lua:335
+✓ kindleui_more.lua:505: Event:new  ←  frontend/ui/event.lua:30
+✓ kindleui_more.lua:511: More:onKuiMorePrev  ←  kindleui_more.lua:511
+✓ kindleui_more.lua:521: More:onCloseWidget  ←  kindleui_more.lua:521
+✓ kindleui_more.lua:529: logger.dbg  ←  frontend/logger.lua:24（日志级别 dbg）
+✓ kindleui_util.lua:12: Device.screen  ←  frontend/device/generic/device.lua:79
+✓ kindleui_util.lua:16: U.BASE_W  ←  kindleui_util.lua:16
+✓ kindleui_util.lua:17: U.C_BLACK  ←  kindleui_util.lua:17
+△ kindleui_util.lua:17: Blitbuffer.COLOR_BLACK  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 92 处
+✓ kindleui_util.lua:18: U.C_WHITE  ←  kindleui_util.lua:18
+△ kindleui_util.lua:18: Blitbuffer.COLOR_WHITE  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 112 处
+✓ kindleui_util.lua:20: U.C_LINE  ←  kindleui_util.lua:20
+△ kindleui_util.lua:20: Blitbuffer.COLOR_GRAY_9  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 3 处
+△ kindleui_util.lua:20: Blitbuffer.COLOR_DARK_GRAY  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 63 处
+✓ kindleui_util.lua:21: U.C_GRAY7  ←  kindleui_util.lua:21
+△ kindleui_util.lua:21: Blitbuffer.COLOR_GRAY_7  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 1 处
+✓ kindleui_util.lua:23: U.DEFAULT_ICON_DIR  ←  kindleui_util.lua:23
+△ kindleui_util.lua:31: lfs.attributes  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 203 处
+✓ kindleui_util.lua:33: U.isFile  ←  kindleui_util.lua:33
+✓ kindleui_util.lua:41: path:sub  ←  字符串方法
+✓ kindleui_util.lua:42: string.rep  ←  Lua 标准库
+✓ kindleui_util.lua:48: G_reader_settings:readSetting  ←  frontend/luasettings.lua:89
+✓ kindleui_util.lua:66: logger.info  ←  frontend/logger.lua:25（日志级别 info）
+△ kindleui_util.lua:74: Screen:scaleBySize  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 250 处
+✓ kindleui_util.lua:81: Font.getFace  ←  frontend/ui/font.lua:269
+✓ kindleui_util.lua:84: face.size  ←  frontend/ui/font.lua:276
+✓ kindleui_util.lua:94: U.face  ←  kindleui_util.lua:94
+✓ kindleui_util.lua:106: logger.warn  ←  frontend/logger.lua:26（日志级别 warn）
+✓ kindleui_util.lua:115: U.text  ←  kindleui_util.lua:115
+✓ kindleui_util.lua:118: TextWidget:new  ←  frontend/ui/widget/widget.lua:40
+✓ kindleui_util.lua:130: U.iconDir  ←  kindleui_util.lua:130
+✓ kindleui_util.lua:133: d:gsub  ←  字符串方法
+✓ kindleui_util.lua:137: U.userIconPath  ←  kindleui_util.lua:137
+✓ kindleui_util.lua:150: <expr>:lower  ←  字符串方法
+✓ kindleui_util.lua:151: ImageWidget:new  ←  frontend/ui/widget/widget.lua:40
+✓ kindleui_util.lua:152: iw:getSize  ←  frontend/ui/widget/imagewidget.lua:379
+✓ kindleui_util.lua:154: iw:free  ←  frontend/ui/widget/imagewidget.lua:600
+✓ kindleui_util.lua:168: U.icon  ←  kindleui_util.lua:168
+✓ kindleui_util.lua:177: IconWidget:new  ←  frontend/ui/widget/widget.lua:40
+✓ kindleui_util.lua:181: w:getSize  ←  frontend/ui/widget/imagewidget.lua:379
+✓ kindleui_util.lua:203: U.nightTable  ←  kindleui_util.lua:203
+✓ kindleui_util.lua:204: io.open  ←  Lua 标准库
+✓ kindleui_util.lua:205: f:close  ←  文件句柄方法
+✓ kindleui_util.lua:208: U.nightOn  ←  kindleui_util.lua:208
+✓ kindleui_util.lua:211: f:read  ←  文件句柄方法
+✓ kindleui_util.lua:214: G_reader_settings:isTrue  ←  frontend/luasettings.lua:124
+✓ kindleui_util.lua:218: U.wantOwnNight  ←  kindleui_util.lua:218
+✓ kindleui_util.lua:231: U.refreshType  ←  kindleui_util.lua:231
+✓ main.lua:17: Device.screen  ←  frontend/device/generic/device.lua:79
+✓ main.lua:26: WidgetContainer:extend  ←  frontend/ui/widget/widget.lua:26
+✓ main.lua:35: U.refreshType  ←  kindleui_util.lua:231
+✓ main.lua:43: UIManager:show  ←  frontend/ui/uimanager.lua:156
+✓ main.lua:43: Notification:new  ←  frontend/ui/widget/widget.lua:40
+✓ main.lua:45: logger.warn  ←  frontend/logger.lua:26（日志级别 warn）
+✓ main.lua:58: KindleUI:init  ←  main.lua:58
+✓ main.lua:59: self.setup  ←  main.lua:63
+✓ main.lua:63: KindleUI:setup  ←  main.lua:63
+✓ main.lua:64: self.ui  ←  frontend/apps/reader/readerui.lua（ReaderUI 建插件实例时传进来的 ui）
+✓ main.lua:64: self.ui.document  ←  frontend/apps/reader/readerui.lua:861
+✓ main.lua:65: self.hookTopTap  ←  main.lua:156
+✓ main.lua:66: self.hookFooter  ←  main.lua:176
+✓ main.lua:67: self.ui.menu  ←  frontend/apps/reader/readerui.lua:176（ReaderUI 登记的模块 menu）
+✓ main.lua:67: self.ui.menu.registerToMainMenu  ←  frontend/apps/reader/modules/readermenu.lua:529
+✓ main.lua:68: self.ui.menu:registerToMainMenu  ←  frontend/apps/reader/modules/readermenu.lua:529
+✓ main.lua:70: self.debugWatch  ←  main.lua:132
+✓ main.lua:71: UIManager:scheduleIn  ←  frontend/ui/uimanager.lua:335
+✓ main.lua:71: self.syncNight  ←  main.lua:84
+✓ main.lua:84: KindleUI:syncNight  ←  main.lua:84
+✓ main.lua:85: U.wantOwnNight  ←  kindleui_util.lua:218
+✓ main.lua:87: G_reader_settings:isTrue  ←  frontend/luasettings.lua:124
+✓ main.lua:88: UIManager:broadcastEvent  ←  frontend/ui/uimanager.lua:964
+✓ main.lua:88: Event:new  ←  frontend/ui/event.lua:30
+✓ main.lua:92: KindleUI:toggleNight  ←  main.lua:92
+✓ main.lua:93: U.nightOn  ←  kindleui_util.lua:208
+✓ main.lua:96: os.execute  ←  Lua 标准库
+✓ main.lua:97: self:syncNight  ←  main.lua:84
+✓ main.lua:98: UIManager:setDirty  ←  frontend/ui/uimanager.lua:581
+△ main.lua:110: lfs.attributes  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 203 处
+✓ main.lua:113: io.open  ←  Lua 标准库
+✓ main.lua:114: f:read  ←  文件句柄方法
+✓ main.lua:114: <expr>:match  ←  字符串方法
+✓ main.lua:114: f:close  ←  文件句柄方法
+✓ main.lua:115: os.time  ←  Lua 标准库
+✓ main.lua:118: KindleUI:debugCheck  ←  main.lua:118
+✓ main.lua:119: self.ui.statistics  ←  plugins/statistics.koplugin/main.lua（插件实例，按目录名登记到 ReaderUI 上；插件停用时是 nil，代码里判了空）
+✓ main.lua:120: stats.onReadingPaused  ←  plugins/statistics.koplugin/main.lua:2705
+✓ main.lua:120: stats.onReadingResumed  ←  plugins/statistics.koplugin/main.lua:2713
+✓ main.lua:122: stats._reading_paused_ts  ←  plugins/statistics.koplugin/main.lua:2708
+✓ main.lua:123: stats:onReadingPaused  ←  plugins/statistics.koplugin/main.lua:2705
+✓ main.lua:123: self.dbg_paused  ←  main.lua:126
+✓ main.lua:124: logger.info  ←  frontend/logger.lua:25（日志级别 info）
+✓ main.lua:127: stats:onReadingResumed  ←  plugins/statistics.koplugin/main.lua:2713
+✓ main.lua:132: KindleUI:debugWatch  ←  main.lua:132
+✓ main.lua:133: self.dbg_task  ←  main.lua:134
+✓ main.lua:136: self.debugCheck  ←  main.lua:118
+✓ main.lua:143: KindleUI:debugUnwatch  ←  main.lua:143
+✓ main.lua:144: UIManager:unschedule  ←  frontend/ui/uimanager.lua:440
+✓ main.lua:147: KindleUI:toolbarEnabled  ←  main.lua:147
+✓ main.lua:148: self.broken  ←  main.lua:167
+✓ main.lua:148: G_reader_settings:nilOrTrue  ←  frontend/luasettings.lua:134
+✓ main.lua:151: KindleUI:footerEnabled  ←  main.lua:151
+✓ main.lua:152: self.footer_broken  ←  main.lua:1075
+✓ main.lua:156: KindleUI:hookTopTap  ←  main.lua:156
+✓ main.lua:158: menu.onTapShowMenu  ←  frontend/apps/reader/modules/readermenu.lua:489
+✓ main.lua:163: plugin.handleTopTap  ←  main.lua:277
+✓ main.lua:167: plugin.broken  ←  main.lua:167
+✓ main.lua:171: self.hooked_menu  ←  main.lua:171
+✓ main.lua:176: KindleUI:hookFooter  ←  main.lua:176
+✓ main.lua:177: self.view  ←  frontend/apps/reader/readerui.lua（ReaderUI 建插件实例时传进来的 view）
+✓ main.lua:177: self.ui.view  ←  frontend/apps/reader/readerui.lua:153（ReaderUI 登记的模块 view）
+✓ main.lua:180: view.footer  ←  frontend/apps/reader/modules/readerview.lua:131
+✓ main.lua:181: footer.paintTo  ←  frontend/ui/widget/container/widgetcontainer.lua:47
+✓ main.lua:185: plugin:footerEnabled  ←  main.lua:151
+✓ main.lua:186: plugin:safePaintFooter  ←  main.lua:1072
+✓ main.lua:189: self.hooked_footer  ←  main.lua:189
+✓ main.lua:191: view.registerViewModule  ←  frontend/apps/reader/modules/readerview.lua:166
+✓ main.lua:192: view:registerViewModule  ←  frontend/apps/reader/modules/readerview.lua:166
+✓ main.lua:194: view.footer_visible  ←  frontend/apps/reader/modules/readerview.lua:64
+✓ main.lua:198: self.hooked_view  ←  main.lua:198
+✓ main.lua:202: KindleUI:unhook  ←  main.lua:202
+✓ main.lua:204: self.hooked_menu.onTapShowMenu  ←  frontend/apps/reader/modules/readermenu.lua:489
+✓ main.lua:208: self.hooked_footer.paintTo  ←  frontend/ui/widget/container/widgetcontainer.lua:47
+✓ main.lua:212: self.hooked_view.view_modules  ←  frontend/apps/reader/modules/readerview.lua:81
+✓ main.lua:219: KindleUI:cleanup  ←  main.lua:219
+✓ main.lua:220: self:debugUnwatch  ←  main.lua:143
+✓ main.lua:221: self:closeBar  ←  main.lua:301
+✓ main.lua:222: self.closeAa  ←  main.lua:780
+✓ main.lua:223: self.closeGoto  ←  main.lua:784
+✓ main.lua:224: self.closeLayer  ←  main.lua:773
+✓ main.lua:226: self:unhook  ←  main.lua:202
+✓ main.lua:227: self.ft_left  ←  main.lua:1059
+✓ main.lua:227: self.ft_left.free  ←  frontend/ui/widget/textwidget.lua:380
+✓ main.lua:228: self.ft_right  ←  main.lua:1060
+✓ main.lua:228: self.ft_right.free  ←  frontend/ui/widget/textwidget.lua:380
+✓ main.lua:230: self.loc  ←  main.lua:230
+✓ main.lua:237: KindleUI:onResume  ←  main.lua:237
+✓ main.lua:248: KindleUI:refreshStatusSoon  ←  main.lua:248
+✓ main.lua:250: self.bar  ←  main.lua:286
+✓ main.lua:251: bar.refreshStatus  ←  kindleui_bar.lua:448
+✓ main.lua:258: KindleUI:onCharging  ←  main.lua:258
+✓ main.lua:258: self:refreshStatusSoon  ←  main.lua:248
+✓ main.lua:259: KindleUI:onNotCharging  ←  main.lua:259
+✓ main.lua:260: KindleUI:onUsbPlugIn  ←  main.lua:260
+✓ main.lua:261: KindleUI:onUsbPlugOut  ←  main.lua:261
+✓ main.lua:263: KindleUI:onCloseDocument  ←  main.lua:263
+✓ main.lua:264: self.cleanup  ←  main.lua:219
+✓ main.lua:269: KindleUI:stopPlugin  ←  main.lua:269
+✓ main.lua:277: KindleUI:handleTopTap  ←  main.lua:277
+✓ main.lua:278: self:toolbarEnabled  ←  main.lua:147
+✓ main.lua:280: menu.activation_menu  ←  frontend/apps/reader/modules/readermenu.lua:62
+✓ main.lua:283: UIManager:isWidgetShown  ←  frontend/ui/uimanager.lua:803
+✓ main.lua:287: bar.onCloseWidget  ←  kindleui_bar.lua:648
+✓ main.lua:290: Bar:new  ←  frontend/ui/widget/widget.lua:40
+✓ main.lua:291: bar.build  ←  kindleui_bar.lua:190
+✓ main.lua:301: KindleUI:closeBar  ←  main.lua:301
+✓ main.lua:302: self.more  ←  main.lua:987
+✓ main.lua:309: UIManager:close  ←  frontend/ui/uimanager.lua:215
+✓ main.lua:314: KindleUI:failSafe  ←  main.lua:314
+✓ main.lua:317: UIManager:nextTick  ←  frontend/ui/uimanager.lua:353
+✓ main.lua:327: plugin.closeBar  ←  main.lua:301
+✓ main.lua:328: plugin.ui  ←  frontend/apps/reader/readerui.lua（ReaderUI 建插件实例时传进来的 ui）
+✓ main.lua:328: plugin.ui.menu  ←  frontend/apps/reader/readerui.lua:176（ReaderUI 登记的模块 menu）
+✓ main.lua:329: plugin.ui.document  ←  frontend/apps/reader/readerui.lua:861
+✓ main.lua:330: menu.onPressMenu  ←  frontend/apps/reader/modules/readermenu.lua:499
+✓ main.lua:335: KindleUI:sendToReader  ←  main.lua:335
+✓ main.lua:336: self.ui:handleEvent  ←  frontend/ui/widget/container/widgetcontainer.lua:100
+✓ main.lua:341: KindleUI:position  ←  main.lua:341
+✓ main.lua:344: Loc.new  ←  kindleui_loc.lua:14
+✓ main.lua:346: self.loc:current  ←  kindleui_loc.lua:118
+✓ main.lua:350: os.date  ←  Lua 标准库
+✓ main.lua:353: string.format  ←  Lua 标准库
+✓ main.lua:358: math.floor  ←  Lua 标准库
+✓ main.lua:362: KindleUI:chapterMinutesLeft  ←  main.lua:362
+✓ main.lua:364: stats.settings  ←  plugins/statistics.koplugin/main.lua:143
+✓ main.lua:365: stats.avg_time  ←  plugins/statistics.koplugin/main.lua:179
+✓ main.lua:367: self.ui.toc  ←  frontend/apps/reader/readerui.lua:188（ReaderUI 登记的模块 toc）
+✓ main.lua:367: self.ui.toc:getChapterPagesLeft  ←  frontend/apps/reader/modules/readertoc.lua:714
+✓ main.lua:367: self.ui.document:getTotalPagesLeft  ←  frontend/document/credocument.lua:525
+✓ main.lua:369: math.max  ←  Lua 标准库
+✓ main.lua:369: math.ceil  ←  Lua 标准库
+✓ main.lua:373: KindleUI:wirelessEnabled  ←  main.lua:373
+✓ main.lua:374: self.wireless_hint  ←  main.lua:415
+✓ main.lua:374: self.wireless_hint_until  ←  main.lua（实例字段）
+△ main.lua:380: lipc.init  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 15 处
+△ main.lua:382: handle:get_int_property  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 7 处
+△ main.lua:383: handle:close  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 24 处
+✓ main.lua:390: NetworkMgr:isWifiOn  ←  frontend/ui/network/manager.lua:182
+✓ main.lua:400: KindleUI:toggleFlight  ←  main.lua:400
+✓ main.lua:401: self:wirelessEnabled  ←  main.lua:373
+✓ main.lua:405: NetworkMgr:disableWifi  ←  frontend/ui/network/manager.lua:404
+✓ main.lua:408: NetworkMgr:restoreWifiAsync  ←  frontend/ui/network/manager.lua:202
+✓ main.lua:412: self.bar:refreshPanel  ←  kindleui_bar.lua:440
+✓ main.lua:415: plugin.wireless_hint  ←  main.lua:415
+✓ main.lua:416: plugin.bar  ←  main.lua:286
+✓ main.lua:416: plugin.bar.refreshPanel  ←  kindleui_bar.lua:440
+✓ main.lua:424: Device:getPowerDevice  ←  frontend/device/generic/device.lua:389
+✓ main.lua:425: powerd.lipc_handle  ←  frontend/device/kindle/powerd.lua:18
+△ main.lua:436: handle:set_int_property  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 12 处
+✓ main.lua:463: KindleUI:frontlight  ←  main.lua:463
+✓ main.lua:464: Device:hasFrontlight  ←  frontend/device/generic/device.lua:109
+✓ main.lua:466: powerd.fl_min  ←  frontend/device/generic/powerd.lua:7
+✓ main.lua:466: powerd.fl_max  ←  frontend/device/generic/powerd.lua:8
+✓ main.lua:468: powerd:frontlightIntensity  ←  frontend/device/generic/powerd.lua:126
+✓ main.lua:472: Device.canTurnFrontlightOff  ←  frontend/device/kindle/device.lua:400
+✓ main.lua:472: Device:canTurnFrontlightOff  ←  frontend/device/kindle/device.lua:400
+✓ main.lua:481: Device:isKindle  ←  frontend/device/generic/device.lua:154
+✓ main.lua:495: math.min  ←  Lua 标准库
+✓ main.lua:500: KindleUI:levelForCell  ←  main.lua:500
+✓ main.lua:510: KindleUI:brightnessTarget  ←  main.lua:510
+✓ main.lua:530: self:levelForCell  ←  main.lua:500
+✓ main.lua:541: KindleUI:syncFrontlight  ←  main.lua:541
+✓ main.lua:545: powerd:frontlightIntensityHW  ←  frontend/device/generic/powerd.lua:65
+✓ main.lua:547: powerd:normalizeIntensity  ←  frontend/device/generic/powerd.lua:210
+✓ main.lua:548: powerd.fl_intensity  ←  frontend/device/generic/powerd.lua:31
+✓ main.lua:548: powerd:isFrontlightOn  ←  frontend/device/generic/powerd.lua:108
+✓ main.lua:549: logger.dbg  ←  frontend/logger.lua:24（日志级别 dbg）
+✓ main.lua:551: powerd:_decideFrontlightState  ←  frontend/device/generic/powerd.lua:112
+✓ main.lua:552: powerd:updateResumeFrontlightState  ←  frontend/device/generic/powerd.lua:118
+✓ main.lua:557: KindleUI:setBrightness  ←  main.lua:557
+✓ main.lua:558: self:frontlight  ←  main.lua:463
+✓ main.lua:566: KindleUI:autoBrightness  ←  main.lua:566
+✓ main.lua:572: KindleUI:toggleAutoBrightness  ←  main.lua:572
+✓ main.lua:573: self:autoBrightness  ←  main.lua:566
+✓ main.lua:583: self.bar:refreshAuto  ←  kindleui_bar.lua:464
+✓ main.lua:587: KindleUI:panelState  ←  main.lua:587
+✓ main.lua:591: self.syncFrontlight  ←  main.lua:541
+✓ main.lua:592: self.frontlight  ←  main.lua:463
+✓ main.lua:598: KindleUI:collectState  ←  main.lua:598
+✓ main.lua:601: ui.doc_props  ←  frontend/apps/reader/readerui.lua:137
+✓ main.lua:603: Device:hasBattery  ←  frontend/device/generic/device.lua:89
+✓ main.lua:605: powerd:getCapacity  ←  frontend/device/generic/powerd.lua:252
+✓ main.lua:605: powerd:isCharging  ←  frontend/device/generic/powerd.lua:270
+✓ main.lua:612: ui.bookmark  ←  frontend/apps/reader/readerui.lua:194（ReaderUI 登记的模块 bookmark）
+✓ main.lua:612: ui.bookmark:isPageBookmarked  ←  frontend/apps/reader/modules/readerbookmark.lua:423
+✓ main.lua:613: self.position  ←  main.lua:341
+✓ main.lua:617: ui.toc  ←  frontend/apps/reader/readerui.lua:188（ReaderUI 登记的模块 toc）
+✓ main.lua:617: ui.toc:getTocTitleByPage  ←  frontend/apps/reader/modules/readertoc.lua:445
+✓ main.lua:623: self.chapterMinutesLeft  ←  main.lua:362
+✓ main.lua:627: table.concat  ←  Lua 标准库
+✓ main.lua:633: KindleUI:exitKOReader  ←  main.lua:633
+✓ main.lua:643: KindleUI:runSync  ←  main.lua:643
+✓ main.lua:656: KindleUI:switchToNative  ←  main.lua:656
+✓ main.lua:665: f:write  ←  文件句柄方法
+✓ main.lua:669: os.remove  ←  Lua 标准库
+✓ main.lua:673: os.rename  ←  Lua 标准库
+✓ main.lua:681: log:write  ←  文件句柄方法
+✓ main.lua:682: log:close  ←  文件句柄方法
+✓ main.lua:684: self:writeOpenNativeRequest  ←  main.lua:691
+✓ main.lua:685: self:exitKOReader  ←  main.lua:633
+✓ main.lua:691: KindleUI:writeOpenNativeRequest  ←  main.lua:691
+✓ main.lua:693: self.ui.document.file  ←  frontend/document/document.lua:18
+✓ main.lua:695: path:find  ←  字符串方法
+✓ main.lua:715: KindleUI:goBack  ←  main.lua:715
+✓ main.lua:716: self.ui.link  ←  frontend/apps/reader/readerui.lua:160（ReaderUI 登记的模块 link）
+✓ main.lua:717: link.location_stack  ←  frontend/apps/reader/modules/readerlink.lua:802
+✓ main.lua:718: link:onGoBackLink  ←  frontend/apps/reader/modules/readerlink.lua:989
+✓ main.lua:727: self.ui:onHome  ←  frontend/apps/reader/readerui.lua:929
+✓ main.lua:731: KindleUI:openStockMenu  ←  main.lua:731
+✓ main.lua:734: menu.tab_item_table  ←  frontend/apps/reader/modules/readermenu.lua:351
+✓ main.lua:734: menu:setUpdateItemTable  ←  frontend/apps/reader/modules/readermenu.lua:179
+✓ main.lua:737: menu:onShowMenu  ←  frontend/apps/reader/modules/readermenu.lua:390
+✓ main.lua:741: menu:onPressMenu  ←  frontend/apps/reader/modules/readermenu.lua:499
+✓ main.lua:749: KindleUI:openFontPanel  ←  main.lua:749
+✓ main.lua:750: self.ui.config  ←  frontend/apps/reader/readerui.lua:253（ReaderUI 登记的模块 config）
+✓ main.lua:752: config.options  ←  frontend/apps/reader/modules/readerconfig.lua:16
+✓ main.lua:757: config.last_panel_index  ←  frontend/apps/reader/modules/readerconfig.lua:171
+✓ main.lua:773: KindleUI:closeLayer  ←  main.lua:773
+✓ main.lua:780: KindleUI:closeAa  ←  main.lua:780
+✓ main.lua:781: self:closeLayer  ←  main.lua:773
+✓ main.lua:784: KindleUI:closeGoto  ←  main.lua:784
+✓ main.lua:792: KindleUI:showLayer  ←  main.lua:792
+✓ main.lua:797: old_layer.onCloseWidget  ←  kindleui_aa.lua:584
+✓ main.lua:806: Layer:new  ←  frontend/ui/widget/widget.lua:40
+✓ main.lua:807: layer.build  ←  kindleui_aa.lua:218
+✓ main.lua:809: layer.onCloseWidget  ←  kindleui_aa.lua:584
+✓ main.lua:812: layer.refresh_region  ←  kindleui_more.lua:109
+✓ main.lua:826: KindleUI:layerFailSafe  ←  main.lua:826
+✓ main.lua:835: plugin.closeLayer  ←  main.lua:773
+✓ main.lua:842: KindleUI:openAa  ←  main.lua:842
+✓ main.lua:844: self.aa_broken  ←  main.lua:849
+✓ main.lua:845: self.ui.rolling  ←  frontend/apps/reader/readerui.lua:382（ReaderUI 登记的模块 rolling）
+✓ main.lua:845: self.ui.document.configurable  ←  frontend/document/credocument.lua:185
+✓ main.lua:846: self:openFontPanel  ←  main.lua:749
+✓ main.lua:848: self:showLayer  ←  main.lua:792
+✓ main.lua:854: KindleUI:aaFailSafe  ←  main.lua:854
+✓ main.lua:855: self:layerFailSafe  ←  main.lua:826
+✓ main.lua:855: self.openFontPanel  ←  main.lua:749
+✓ main.lua:858: KindleUI:openStockToc  ←  main.lua:858
+✓ main.lua:863: KindleUI:openGoto  ←  main.lua:863
+✓ main.lua:864: self.goto_broken  ←  main.lua:870
+✓ main.lua:865: self:openStockToc  ←  main.lua:858
+✓ main.lua:875: KindleUI:gotoFailSafe  ←  main.lua:875
+✓ main.lua:876: self.openStockToc  ←  main.lua:858
+✓ main.lua:884: KindleUI:openMore  ←  main.lua:884
+✓ main.lua:885: self.more_broken  ←  main.lua:887
+✓ main.lua:889: self:moreFallback  ←  main.lua:892
+✓ main.lua:892: KindleUI:moreFallback  ←  main.lua:892
+✓ main.lua:894: self:openStockMenu  ←  main.lua:731
+✓ main.lua:897: KindleUI:moreFailSafe  ←  main.lua:897
+✓ main.lua:898: self.moreFallback  ←  main.lua:892
+✓ main.lua:911: KindleUI:syncFurthest  ←  main.lua:911
+✓ main.lua:912: self.ui.kindlesync  ←  kindlesync.koplugin/main.lua（兄弟插件的实例，readerui.lua 里 registerModule(plugin_module.name, …)；没装 / 停用时是 nil，代码里判了空）
+✓ main.lua:914: doc.file  ←  frontend/document/document.lua:18
+✓ main.lua:915: ks.syncFromNative  ←  main.lua:211
+✓ main.lua:916: path:match  ←  字符串方法
+✓ main.lua:920: ks.ref_xp  ←  main.lua:214
+✓ main.lua:921: doc:getXPointer  ←  frontend/document/credocument.lua:884
+✓ main.lua:936: KindleUI:doMoreAction  ←  main.lua:936
+✓ main.lua:943: self:openGoto  ←  main.lua:863
+✓ main.lua:947: self:syncFurthest  ←  main.lua:911
+✓ main.lua:957: KindleUI:toggleBookmark  ←  main.lua:957
+✓ main.lua:962: KindleUI:openBookmark  ←  main.lua:962
+✓ main.lua:963: self.bm_broken  ←  main.lua:967
+✓ main.lua:964: self:toggleBookmark  ←  main.lua:957
+✓ main.lua:973: KindleUI:bookmarkFallback  ←  main.lua:973
+✓ main.lua:977: KindleUI:bookmarkFailSafe  ←  main.lua:977
+✓ main.lua:978: self.bookmarkFallback  ←  main.lua:973
+✓ main.lua:983: self:goBack  ←  main.lua:715
+✓ main.lua:984: self:runSync  ←  main.lua:643
+✓ main.lua:985: self:switchToNative  ←  main.lua:656
+✓ main.lua:987: self:openMore  ←  main.lua:884
+✓ main.lua:989: self:openAa  ←  main.lua:842
+✓ main.lua:991: self:openBookmark  ←  main.lua:962
+✓ main.lua:994: self:toggleNight  ←  main.lua:92
+✓ main.lua:995: self.ui.gotopage  ←  frontend/apps/reader/readerui.lua:208（ReaderUI 登记的模块 gotopage）
+✓ main.lua:995: self.ui.gotopage:onShowSkimtoDialog  ←  frontend/apps/reader/modules/readergoto.lua:124
+✓ main.lua:996: self.ui.thumbnail  ←  frontend/apps/reader/readerui.lua:421（ReaderUI 登记的模块 thumbnail）
+✓ main.lua:996: self.ui.thumbnail:onShowPageBrowser  ←  frontend/apps/reader/modules/readerthumbnail.lua:102
+✓ main.lua:1002: KindleUI:doAction  ←  main.lua:1002
+✓ main.lua:1006: bar:togglePanel  ←  kindleui_bar.lua:428
+✓ main.lua:1009: self:toggleFlight  ←  main.lua:400
+✓ main.lua:1017: self:brightnessTarget  ←  main.lua:510
+✓ main.lua:1018: self:setBrightness  ←  main.lua:557
+✓ main.lua:1020: bar:refreshBrightness  ←  kindleui_bar.lua:455
+✓ main.lua:1023: self:toggleAutoBrightness  ←  main.lua:572
+✓ main.lua:1042: KindleUI:paintFooter  ←  main.lua:1042
+△ main.lua:1044: Screen:getWidth  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 221 处
+△ main.lua:1044: Screen:getHeight  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 150 处
+✓ main.lua:1045: U.BASE_W  ←  kindleui_util.lua:16
+✓ main.lua:1049: view.footer:getHeight  ←  frontend/apps/reader/modules/readerfooter.lua:994
+△ main.lua:1051: bb:paintRect  ←  基础库接口（源码树里没有源文件）；frontend/plugins 里同样的写法有 43 处
+✓ main.lua:1051: U.C_WHITE  ←  kindleui_util.lua:18
+✓ main.lua:1054: self:position  ←  main.lua:341
+✓ main.lua:1059: U.text  ←  kindleui_util.lua:115
+✓ main.lua:1062: self.ft_left:setText  ←  frontend/ui/widget/textwidget.lua:317
+✓ main.lua:1063: self.ft_right:setText  ←  frontend/ui/widget/textwidget.lua:317
+✓ main.lua:1067: self.ft_left:paintTo  ←  frontend/ui/widget/textwidget.lua:338
+✓ main.lua:1067: self.ft_left:getBaseline  ←  frontend/ui/widget/textwidget.lua:312
+✓ main.lua:1068: self.ft_right:getSize  ←  frontend/ui/widget/textwidget.lua:292
+✓ main.lua:1068: <expr>.w  ←  getSize() 返回的 Geom 的字段
+✓ main.lua:1069: self.ft_right:paintTo  ←  frontend/ui/widget/textwidget.lua:338
+✓ main.lua:1069: self.ft_right:getBaseline  ←  frontend/ui/widget/textwidget.lua:312
+✓ main.lua:1072: KindleUI:safePaintFooter  ←  main.lua:1072
+✓ main.lua:1073: self.paintFooter  ←  main.lua:1042
+✓ main.lua:1082: KindleUI:addToMainMenu  ←  main.lua:1082
+✓ main.lua:1091: G_reader_settings:flipNilOrTrue  ←  frontend/luasettings.lua:145
+✓ main.lua:1133: self.loc:reset  ←  kindleui_loc.lua:160
+△ main.lua:636: <expr>.hide  ←  kindleui_bg.lua（不在静态检查范围里，真机上测过）
+
+== 6 发出去的事件有没有人接
+✓ kindleui_aa.lua:438: Event "SetPageHorizMargins" → ReaderFooter:onSetPageHorizMargins（frontend/apps/reader/modules/readerfooter.lua:2699）
+✓ kindleui_aa.lua:443: Event "SetFontSize" → ReaderFont:onSetFontSize（frontend/apps/reader/modules/readerfont.lua:203）
+✓ kindleui_aa.lua:448: Event "SetFontBaseWeight" → ReaderFont:onSetFontBaseWeight（frontend/apps/reader/modules/readerfont.lua:221）
+✓ kindleui_aa.lua:453: Event "SetLineSpace" → ReaderFont:onSetLineSpace（frontend/apps/reader/modules/readerfont.lua:212）
+✓ kindleui_aa.lua:487: Event "SetRotationMode" → FileManager:onSetRotationMode（frontend/apps/filemanager/filemanager.lua:71）
+✓ kindleui_bar.lua:628: Event "GotoViewRel" → ReaderPaging:onGotoViewRel（frontend/apps/reader/modules/readerpaging.lua:568）
+✓ kindleui_bar.lua:634: Event "GotoViewRel" → ReaderPaging:onGotoViewRel（frontend/apps/reader/modules/readerpaging.lua:568）
+✓ kindleui_goto.lua:596: Event "GotoXPointer" → ReaderRolling:onGotoXPointer（frontend/apps/reader/modules/readerrolling.lua:772）
+✓ kindleui_goto.lua:598: Event "GotoPage" → ReaderPaging:onGotoPage（frontend/apps/reader/modules/readerpaging.lua:1147）
+✓ kindleui_goto.lua:613: Event "GotoPage" → ReaderPaging:onGotoPage（frontend/apps/reader/modules/readerpaging.lua:1147）
+✓ kindleui_goto.lua:616: Event "GotoXPointer" → ReaderRolling:onGotoXPointer（frontend/apps/reader/modules/readerrolling.lua:772）
+✓ kindleui_goto.lua:634: Event "GoToBeginning" → ReaderGoto:onGoToBeginning（frontend/apps/reader/modules/readergoto.lua:200）
+✓ kindleui_goto.lua:637: Event "ShowGotoDialog" → ReaderGoto:onShowGotoDialog（frontend/apps/reader/modules/readergoto.lua:33）
+✓ kindleui_more.lua:505: Event "GotoViewRel" → ReaderPaging:onGotoViewRel（frontend/apps/reader/modules/readerpaging.lua:568）
+✓ kindleui_more.lua:514: Event "GotoViewRel" → ReaderPaging:onGotoViewRel（frontend/apps/reader/modules/readerpaging.lua:568）
+✓ main.lua:88: Event "ToggleNightMode" → DeviceListener:onToggleNightMode（frontend/device/devicelistener.lua:14）
+✓ main.lua:97: Event "ToggleNightMode" → DeviceListener:onToggleNightMode（frontend/device/devicelistener.lua:14）
+✓ main.lua:562: Event "SetFlIntensity" → DeviceListener:onSetFlIntensity（frontend/device/devicelistener.lua:116）
+✓ main.lua:640: Event "Exit" → DeviceListener:onExit（frontend/device/devicelistener.lua:446）
+✓ main.lua:764: Event "ShowConfigMenu" → ReaderConfig:onShowConfigMenu（frontend/apps/reader/modules/readerconfig.lua:128）
+✓ main.lua:859: Event "ShowToc" → ReaderToc:onShowToc（frontend/apps/reader/modules/readertoc.lua:806）
+✓ main.lua:945: Event "ShowBookInfo" → BookInfo:onShowBookInfo（frontend/apps/filemanager/filemanagerbookinfo.lua:412）
+✓ main.lua:958: Event "ToggleBookmark" → ReaderBookmark:onToggleBookmark（frontend/apps/reader/modules/readerbookmark.lua:370）
+✓ main.lua:986: Event "ShowFulltextSearchInput" → ReaderSearch:onShowFulltextSearchInput（frontend/apps/reader/modules/readersearch.lua:294）
+
+== 7 退回用的自带图标
+✓ kindleui_bar.lua:220: appbar.search → resources/icons/mdlight/appbar.search.svg
+✓ kindleui_bar.lua:28: appbar.settings → resources/icons/mdlight/appbar.settings.svg
+✓ kindleui_bar.lua:331: appbar.settings → resources/icons/mdlight/appbar.settings.svg
+✓ kindleui_bar.lua:246: bookmark → resources/icons/mdlight/bookmark.svg
+✓ kindleui_bar.lua:248: bookmark → resources/icons/mdlight/bookmark.svg
+✓ kindleui_bar.lua:27: chevron.left → resources/icons/mdlight/chevron.left.svg
+✓ kindleui_bar.lua:29: cre.render.reload → resources/icons/mdlight/cre.render.reload.svg
+✓ kindleui_bar.lua:329: cre.render.reload → resources/icons/mdlight/cre.render.reload.svg
+✓ kindleui_bar.lua:26: home → resources/icons/mdlight/home.svg
+✓ kindleui_bar.lua:179: wifi.open.100 → resources/icons/mdlight/wifi.open.100.svg
+
+== 8 接管办法依赖的源码写法
+✓ frontend/apps/reader/modules/readermenu.lua:100: 触摸区 readermenu_tap 的处理函数每次现查 self:onTapShowMenu（所以实例上盖的方法会被用到）
+✓ frontend/apps/reader/modules/readermenu.lua:113: 触摸区 readermenu_ext_tap 同上
+✓ frontend/apps/reader/modules/readermenu.lua:489: ReaderMenu:onTapShowMenu 是类上的普通方法
+✓ frontend/apps/reader/modules/readermenu.lua:499: ReaderMenu:onPressMenu 直接调 onShowMenu（不经过 onTapShowMenu）
+✓ frontend/apps/reader/modules/readermenu.lua:390: ReaderMenu:onShowMenu(tab_index, …) 可以指定标签页
+✓ frontend/apps/reader/readerui.lua:176: ReaderUI 先建 menu 模块、后加载插件（插件 init 时 self.ui.menu 已经在）
+✓ frontend/apps/reader/modules/readerview.lua:251: ReaderView:paintTo 通过 self.footer:paintTo 画页脚（实例上盖的 paintTo 会被用到）
+✓ frontend/apps/reader/modules/readerview.lua:257: ReaderView:paintTo 最后画登记的视图模块
+✓ frontend/ui/uimanager.lua:1379: UIManager:widgetRepaint 也是调 widget:paintTo（页脚单独重画时同样走我盖的方法）
+✓ frontend/apps/reader/modules/readerfooter.lua:865: 页脚在被 covers_footer 的窗口盖住时不单独重画
+✓ frontend/device/devicelistener.lua:446: Exit 事件 → ReaderMenu:exitOrRestart（和菜单里的“退出”同一条路）
+✓ frontend/ui/elements/common_exit_menu_table.lua:11: 菜单“退出”项广播的就是 Exit 事件
+✓ frontend/apps/reader/modules/readerconfig.lua:128: 排版面板打开时显示第 self.last_panel_index 页（Aa 按钮事先把它设成字号那一页）
+✓ frontend/apps/reader/modules/readerconfig.lua:18: EPUB 等文档的排版面板页表是 CreOptions（ReaderConfig.options）
+✓ frontend/apps/reader/readerui.lua:253: ReaderConfig 登记成 self.ui.config
+✓ frontend/ui/data/creoptions.lua: 6 组里带 font_size 的是第 4 组（插件不写死序号，现找；这里只是核对说明里写的数）
+✓ frontend/ui/uimanager.lua:803: UIManager:isWidgetShown 只看窗口栈里有没有这个控件（判断工具栏层还在不在）
+✓ frontend/device/kindle/powerd.lua:9: Kindle 前光档位基准是 0..24
+✓ frontend/device/kindle/powerd.lua:23: 不能真关灯的机器（Voyage）fl_max 加成 25：0 = 真关，1–25 = 原生 0–24
+✓ frontend/device/kindle/powerd.lua:125: 这类机器写 flIntensity 前先减一（所以亮度条 第 i 格 = KOReader 档位 i + 1）
+✓ frontend/device/kindle/powerd.lua:18: KindlePowerD.lipc_handle 是现成的 lipc 句柄（读写 flAuto 借用它）
+✓ frontend/device/kindle/device.lua:1007: KindleVoyage：canTurnFrontlightOff = no、hasLightSensor = yes
+✓ frontend/device/devicelistener.lua:116: SetFlIntensity：≤0 关灯，否则 powerd:setIntensity
+✓ frontend/device/generic/powerd.lua:31: KOReader 只在启动时读一次硬件亮度：fl_intensity = frontlightIntensityHW()，再 _decideFrontlightState()（syncFrontlight 照这两行重做）
+✓ frontend/device/generic/powerd.lua:216: powerd:setIntensity 在“要设的 == 缓存的”时什么都不做（所以设之前要先把缓存对齐到硬件）
+✓ frontend/device/generic/powerd.lua:126: powerd:frontlightIntensity()：KOReader 认为灯关着时返回 0，否则返回缓存的档位
+✓ frontend/device/kindle/powerd.lua:78: Voyage 这类机器 frontlightIntensityHW = lipc flIntensity + 1；lipc 是 0 时看 sysfs 分辨“原生 0 档”(1) 和“真关”(0)
+✓ frontend/ui/uimanager.lua:479: 刷新类型 full = 高保真、带闪（夜间模式收起工具栏用）
+✓ frontend/ui/uimanager.lua:500: 刷新类型 flashui = 和 ui 一样但带闪（夜间模式弹出、面板开合用）
+✓ frontend/ui/uimanager.lua:1141: “避免界面闪烁”开着时 flashui 会被降成 ui（full 不受影响）——真机上要确认这个开关没开
+✓ frontend/ui/uimanager.lua:156: UIManager:show 的第二个参数是刷新类型
+✓ frontend/ui/uimanager.lua:215: UIManager:close 的第二个参数是刷新类型
+✓ frontend/device/gesturedetector.lua:971: pan 事件带 start_pos（按下的地方）和 pos（手指现在的地方）
+✓ frontend/device/gesturedetector.lua:1181: pan_release 事件只带 pos（抬手的地方）
+✓ frontend/device/gesturedetector.lua:1352: hold_pan 就是改了名字的 pan 事件（字段一样）
+✓ frontend/device/gesturedetector.lua:1335: hold_release 事件带 pos
+✓ frontend/device/gesturedetector.lua:933: swipe 事件：pos 是起点，end_pos 是抬手的地方
+✓ frontend/device/kindle/device.lua:453: Kindle 上 NetworkMgr:restoreWifiAsync 只是 kindleEnableWifi(1)（不扫描、不弹界面）
+✓ frontend/device/kindle/device.lua:441: Kindle 上 NetworkMgr:turnOffWifi 是 kindleEnableWifi(0)
+✓ frontend/device/kindle/device.lua: kindleEnableWifi 只设 wifid enable / cmd wirelessEnable，没有 disableInterfaces
+✓ frontend/apps/reader/readerui.lua:446: 书籍信息模块登记成 self.ui.bookinfo（“关于本书”发的 ShowBookInfo 由它接）
+✓ frontend/apps/filemanager/filemanagerbookinfo.lua:412: BookInfo:onShowBookInfo：有打开的文档时显示这本书的信息
+✓ frontend/apps/reader/readerui.lua:464: 插件实例按 plugin_module.name 登记到 ReaderUI 上（所以拿得到 self.ui.kindlesync）
+✓ frontend/pluginloader.lua:249: plugin_module.name 来自插件目录名（pluginloader.lua）
+✓ frontend/apps/reader/modules/readerbookmark.lua:370: ToggleBookmark：给当前页加 / 去书签，并自己更新折角
+✓ frontend/apps/reader/modules/readerbookmark.lua:423: isPageBookmarked() 不带参数 = 看当前页
+✓ frontend/apps/reader/modules/readerbookmark.lua:453: 页书签 = 标注里没有 drawer 的那些
+✓ frontend/apps/reader/modules/readerbookmark.lua:505: gotoBookmark(page)：分页文档 GotoPage，可重排文档 GotoXPointer
+✓ frontend/ui/uimanager.lua:156: UIManager:show 的第三个参数是刷新区域（小界面弹出时只刷新自己那一块）
+✓ kindlesync.koplugin/main.lua:211: kindlesync 的 syncFromNative() 不带参数，一开头就改 self.ref_xp（所以 syncFurthest 在没跳的时候把它放回去）
+✓ kindlesync.koplugin/main.lua:415: kindlesync 关书时拿 ref_xp 判断“这次有没有翻过页”
+✓ kindlesync.koplugin/main.lua:15: kindlesync 插件的名字
+✓ frontend/pluginloader.lua:160: 插件主类上 on 开头的方法会被 KOReader 再包一层 pcall
+✓ frontend/fontlist.lua:55: STHeitiMedium.ttf 在 KOReader 字体列表的黑名单里（所以要用相对路径那个办法取）
+✓ frontend/ui/font.lua:306: Font:getFace 先按 ./fonts/<名字> 打开字体文件
+✓ 插件的代码和字符串里没有 disableInterfaces（只在注释里提到）
+
+== 结论
+✓ 没有发现问题。✓ 1008 项；△ 40 项是基础库 / 系统库的接口（这份源码树里没有它们的源文件，只能按 KOReader 自己的代码里有同样写法来核对），要在真机上确认。
+注意：这只是静态检查——查不出运行时的类型错误、nil 取下标、接口语义理解错。真机验证清单见 说明.md。

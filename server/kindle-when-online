@@ -1,0 +1,30 @@
+#!/bin/bash
+# "迎接 Kindle"（步骤 547）：Kindle 平时 Wi-Fi 关着，只有用户点"同步您的 Kindle"时才上线几秒。
+# 要远程维护时：先在 Telegram 里告诉用户，然后跑这个脚本守着；用户一点同步，Kindle 看到 hold=1 就不关 Wi-Fi，
+# 这边连上去跑完要做的事，再放它下线（撤销 hold，Kindle 在 SSH 断开后 30 秒内自己关 Wi-Fi）。
+#
+#   kindle-when-online [-m 最多等几分钟(默认110)] [-k 干完不放它下线] 要跑的脚本 [参数…]
+#
+# 要跑的脚本用 bash 执行，环境变量 KINDLE_IP 已经设好，里面直接用 ~/nas-admin/bin/kindle-ssh 即可。
+# 退出码：脚本自己的退出码；3 = 等到超时 Kindle 也没上线（hold 已撤销）。
+K=~/nas-admin/bin/kindle-ssh; HOLD=~/nas-admin/bin/kindle-hold; MAXMIN=110; KEEP=0
+while getopts "m:k" o; do case $o in m) MAXMIN=$OPTARG ;; k) KEEP=1 ;; *) exit 2 ;; esac; done
+shift $((OPTIND - 1)); [ -f "$1" ] || { echo "用法：kindle-when-online [-m 分钟] [-k] 脚本 [参数…]"; exit 2; }
+$HOLD on
+trap '[ $KEEP = 1 ] || $HOLD off >/dev/null; echo 192.168.1.155 > ~/nas-admin/state/kindle/last_ip' EXIT
+end=$(( $(date +%s) + MAXMIN * 60 )); n=0
+while :; do
+  [ $(date +%s) -ge $end ] && { echo "$(date '+%F %T') 等了 $MAXMIN 分钟 Kindle 没上线"; exit 3; }
+  for ip in 192.168.1.155 100.87.231.2; do
+    if KINDLE_IP=$ip $K "echo up" 2>/dev/null | grep -q up; then export KINDLE_IP=$ip; break 2; fi
+  done
+  n=$((n + 1)); [ $((n % 40)) -eq 1 ] && echo "$(date '+%F %T') 守候中（第 $n 次探测）"
+  sleep 6
+done
+echo "$(date '+%F %T') Kindle 上线了（$KINDLE_IP）"
+bash "$@"; rc=$?
+if [ $KEEP = 0 ]; then
+  $HOLD off >/dev/null
+  $K "sh /mnt/us/claude/sync.sh >/dev/null 2>&1; rm -f /mnt/us/claude/keep-wifi /mnt/us/claude/keep-by-hold; touch /tmp/claude-wifi-off-asap; echo 已放它下线（SSH 断开后会自己关 Wi-Fi）"
+fi
+echo "$(date '+%F %T') 完成（脚本退出码 $rc）"; exit $rc

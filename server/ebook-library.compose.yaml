@@ -1,0 +1,26 @@
+# 电子书库（步骤 522，2026-11-25）。仓库副本：homelab/nas/compose/ebook-library.compose.yaml
+name: ebook-library
+services:
+  calibre-web-automated:
+    image: crocodilestick/calibre-web-automated@sha256:5e00373854247750cc3e4479b492ae09293ff5e06ed10177f226634d97888679   # v4.0.8，2026-11-25
+    container_name: ebook-library-calibre-web-automated
+    hostname: ebook-library
+    environment:
+      - PUID=1026
+      - PGID=100
+      - TZ=Asia/Singapore
+      - NETWORK_SHARE_MODE=false
+      - CWA_PORT_OVERRIDE=8083
+    volumes:
+      - ebook-library-config:/config
+      - /volume1/homes/JamesNolan17/Books/新书丢这里:/cwa-book-ingest
+      - /volume1/homes/JamesNolan17/Books/书库:/calibre-library
+    ports:
+      - "8083:8083"
+    mem_limit: 2g
+    restart: unless-stopped
+    labels:
+      io.portainer.accesscontrol.users: claude
+volumes:
+  ebook-library-config:
+    name: ebook-library-config

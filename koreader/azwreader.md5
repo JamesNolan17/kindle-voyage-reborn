@@ -1,0 +1,10 @@
+7b4856f8b949c011ba36c51c2eb2b462  LICENSE
+7182441322d55c35716ce8ebd93fac36  README.md
+04e08d7f3b160115c8ab36ee36a3cc52  _meta.lua
+4f71f3c28bb524dafae204e46845116e  azw3document.lua
+32d10508cc8f54ce46c0e9fda2eb4584  calibre-extensions.lua.example
+275e91d4931ca4f8c847be8a903d73a3  kf8extractor.lua
+62bc23b864edee5e083b6d19004f1b72  kfxextractor.lua
+69e0ef88b04f7c9778f6b682485b65aa  legacyazwdocument.lua
+0769637bf2b284c364548054ac173f83  main.lua
+91303a1a5847c2b0227da346be368206  mobimeta.lua

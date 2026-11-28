@@ -1,0 +1,12 @@
+#!/bin/sh
+# 从 NAS 用专用密钥登录 Kindle Voyage。用法：kindle-ssh [命令…]
+# 端口默认 2233（小管家的常驻 SSH）；KINDLE_PORT=2222 走 KOReader 自己的。
+# 地址不写死，按这个顺序找：环境变量 KINDLE_IP → 邻居表里这台 Kindle 的网卡地址 → 它最近一次来取数据时留在访问日志里的地址 → 上次用过的 → 192.168.1.155
+H=$HOME/nas-admin; L=$H/state/kindle/last_ip
+IP=$KINDLE_IP
+[ -n "$IP" ] || IP=$(ip neigh 2>/dev/null | grep -i "74:75:48:7e:22:c9" | grep -v -E "FAILED|INCOMPLETE" | head -1 | cut -d" " -f1)
+[ -n "$IP" ] || IP=$(tail -400 $H/logs/kindle-feed-http.log 2>/dev/null | grep "GET /dash.txt" | grep -v "^192.168.1.2 " | tail -1 | cut -d" " -f1)
+[ -n "$IP" ] || IP=$(cat $L 2>/dev/null)
+[ -n "$IP" ] || IP=192.168.1.155
+echo "$IP" > $L
+exec ssh -i $H/state/kindle/id_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=$H/state/kindle/known_hosts -o ConnectTimeout=8 -p ${KINDLE_PORT:-2233} root@$IP "$@"

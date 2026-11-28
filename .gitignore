@@ -1,0 +1,43 @@
+# 运行测试 / 工具时产生的
+__pycache__/
+*.pyc
+
+# 编辑器和系统留下的
+*~
+*.swp
+*.bak
+.DS_Store
+.idea/
+.vscode/
+
+# 设备上每次替换脚本前留的上一版（只该留在设备上，不进仓库）
+*.pre-step*
+*.pre-typo
+
+# 每台设备自己的东西：不通用，或者不该公开
+# · 波形表原件和夜间补丁：面板厂的标定数据，只对那一块屏有效，各人用 tools/ 自己生成（见 docs/install.md）
+*.wbf
+*.wbf.part
+night.patch
+stock.bin
+night.bin
+waveform.bin
+proc-data.bin
+/device/wf/
+# · 连 Kindle 用的密钥、Tailscale 的登录状态
+id_ed25519*
+known_hosts
+/device/tailscale/
+# · 书、划线和阅读记录
+*.azw3
+*.azw
+*.mobi
+*.epub
+*.sdr/
+My Clippings.txt
+# · 锁屏背景的成品图（server/make_backgrounds.py 现做）
+/device/bg/*.png
+
+# 直接在仓库里运行 server/feed_server.py 时它会往这两处写（见 docs/file-map.md 第 6 节）
+/archive/kindle-voyage/
+/logs/

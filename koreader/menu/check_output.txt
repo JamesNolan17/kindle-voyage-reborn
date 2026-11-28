@@ -1,0 +1,500 @@
+KOReader 自定义菜单排列静态检查
+源码：/work/tmp/kor/ko/koreader-2026.07.1
+封面墙插件：/work/tmp/kor/pt/projecttitle.koplugin
+启用的插件：autostandby, autosuspend, exporter, gestures, kosync, opds, profiles, projecttitle, statistics
+源码扫描：192 个注册的菜单 id；标签页 reader=['filemanager', 'main', 'navi', 'search', 'setting', 'tools', 'typeset']，filemanager=['filemanager_settings', 'main', 'search', 'setting', 'tools']
+
+========================================================================
+看书时的菜单：reader_menu_order.lua
+========================================================================
+[语法] 通过：严格子集解析成功，共 20 个键、218 个条目（含分隔线）。
+
+(c) 同一个 id 出现两次：
+    无。
+
+(a) 引用了但哪儿都不存在的 id（默认排列、源码注册点、插件里都没有）：
+    无。（共引用 179 个不同的 id）
+
+(b) 默认排列里有、但既没排进菜单也没进 KOMenu:disabled 的 id：
+    无。（默认排列共 179 个 id，全部有去处）
+    源码里在本界面注册、默认排列却没列的 id（默认下就是孤儿），是否已安置：
+      · a_type_to_search —— 未列入，靠 sorting_hint 自动归位（停用的插件 hotkeys；plugins/hotkeys.koplugin/main.lua:412；sorting_hint=physical_buttons_setup）
+      · button_press_does_hotkeys —— 未列入，靠 sorting_hint 自动归位（停用的插件 hotkeys；plugins/hotkeys.koplugin/main.lua:429；sorting_hint=physical_buttons_setup）
+      · hello_world —— 未列入，靠 sorting_hint 自动归位（停用的插件 hello；plugins/hello.koplugin/main.lua:33；sorting_hint=more_tools）
+      · hotkeys —— 未列入，靠 sorting_hint 自动归位（停用的插件 hotkeys；plugins/hotkeys.koplugin/main.lua:444；sorting_hint=physical_buttons_setup）
+      · httpremote —— 未列入，靠 sorting_hint 自动归位（停用的插件 httpinspector；plugins/httpinspector.koplugin/main.lua:143；sorting_hint=more_tools）
+      · typesetfootnotes —— 未列入，靠 sorting_hint 自动归位（启用；Voyage 上不出现：仅非触屏设备；frontend/apps/reader/modules/readerlink.lua:506；sorting_hint=selection_text）
+
+(d) 结构检查：
+    无错误。
+    被禁用（KOMenu:disabled）：typeset, tools, search, search_settings
+    嵌套容器及其文字来源：
+      · more_tools 「More tools」 frontend/ui/elements/common_info_menu_table.lua:19
+      · navigation 「Navigation」 frontend/ui/elements/common_settings_menu_table.lua:396
+      · navi_settings 「Settings」 frontend/apps/reader/modules/readertoc.lua:1195
+      · document 「Document」 frontend/ui/elements/common_settings_menu_table.lua:573
+      · screen 「Screen」 frontend/ui/elements/common_settings_menu_table.lua:278
+      · taps_and_gestures 「Taps and gestures」 frontend/ui/elements/common_settings_menu_table.lua:287
+      · network 「Network」 frontend/ui/elements/common_settings_menu_table.lua:273
+      · device 「Device」 frontend/ui/elements/common_settings_menu_table.lua:805
+      · help 「Help」 frontend/ui/elements/common_info_menu_table.lua:29
+      · exit_menu 「Exit」 frontend/ui/elements/common_exit_menu_table.lua:8
+    标签页图标（写死在源码里）：
+      · navi → appbar.navigation.svg   （frontend/apps/reader/modules/readermenu.lua:28）
+      · setting → appbar.settings.svg   （frontend/apps/reader/modules/readermenu.lua:34）
+      · filemanager → appbar.filebrowser.svg   （frontend/apps/reader/modules/readermenu.lua:43）
+      · main → appbar.menu.svg   （frontend/apps/reader/modules/readermenu.lua:53）
+
+(e) 按 menusorter.lua 的算法模拟：
+  ── 设备估计模型（Kindle Voyage + 启用的插件）
+     标签页数：4；孤儿项（NEW:）：0；会坏事的问题：0；结果与键的遍历顺序无关：是
+     ! main > more_tools > network 的最后一项后面带分隔线（只是不好看）
+
+  最终菜单树（设备估计模型；设备上不存在的项已略去；
+  「」里是源码中的英文原文，中文界面会显示翻译；* = 取决于文档类型）：
+    标签页 1：navi  [图标 appbar.navigation]（5 项）
+        - table_of_contents
+        - bookmarks  「Bookmarks」
+          ────
+        - skim_to  「Skim document」
+        - go_to  「Go to page」
+          ────
+        - fulltext_search  「Fulltext search」
+    标签页 2：setting  [图标 appbar.settings]（4 项）
+        - change_font  *
+          ────
+        - frontlight  「Frontlight」
+        - night_mode  「Night mode」
+          ────
+        - status_bar  「Status bar」
+    标签页 3：filemanager  [图标 appbar.filebrowser]（0 项）
+    标签页 4：main  [图标 appbar.menu]（5 项）
+        - statistics  「Reading statistics」
+        - exporter
+        - progress_sync  「Progress sync」
+          ────
+        - exit  「Exit」
+          ────
+        ▸ more_tools  「More tools」  （29 项，3 页）
+            - search_menu  「Menu search」
+              ────
+            ▸ navigation  「Navigation」  （13 项，2 页）
+                - book_map  「Book map」
+                - page_browser  「Page browser」
+                  ────
+                - bookmark_browsing_mode  「Bookmark browsing mode」  *
+                - go_to_previous_location  「Go back to previous location」
+                - go_to_next_location  「Go forward to next location」
+                - hide_nonlinear_flows  「Hide non-linear fragments」  *
+                  ────
+                ▸ navi_settings  「Settings」  （11 项，2 页）
+                    - toc_ticks_level_ignore
+                      ────
+                    - toc_items_per_page  「ToC entries per page」
+                    - toc_items_font_size  「ToC entry font size」
+                    - toc_items_show_chapter_length  「Show chapter length」
+                    - toc_items_with_dots  「Dot leaders」
+                      ────
+                    - toc_alt_toc  「Alternative table of contents」  *
+                      ────
+                    - handmade_toc  「Custom table of contents」
+                    - handmade_hidden_flows  「Custom hidden flows」
+                    - handmade_settings  「Custom layout features」
+                      ────
+                    - page_map  *
+                    - bookmarks_settings  「Bookmarks」
+                  ────
+                - back_to_exit
+                - back_in_filemanager
+                - back_in_reader
+                  ────
+                - physical_buttons_setup
+                  ────
+                - opening_page_location_stack  「Add opening page to location history」
+                - skim_dialog_position
+            ▸ document  「Document」  （16 项，2 页）
+                - book_info
+                - book_status  「Book status」
+                  ────
+                - document_settings  「Document settings」
+                - set_render_style  *
+                - style_tweaks  *
+                - typography  *
+                  ────
+                - page_overlap
+                - highlight_options  「Highlights」
+                - selection_text
+                - panel_zoom_options  「Panel zoom (manga/comic)」  *
+                - djvu_render_mode  *
+                  ────
+                - document_metadata_location
+                - document_auto_save
+                - document_metadata_arc  「Book metadata archive」
+                - document_end_action  「End of document action」
+                  ────
+                - partial_rerendering  「Enable partial renderings」  *
+            ▸ screen  「Screen」  （5 项）
+                - screensaver  「Sleep screen」
+                  ────
+                - screen_rotation
+                  ────
+                - screen_dpi
+                - screen_eink_opt
+                  ────
+                - screen_notification
+            ▸ taps_and_gestures  「Taps and gestures」  （10 项）
+                - gesture_manager  「Gesture manager」
+                - gesture_overview  「Gesture overview」
+                - gesture_intervals  「Gesture intervals」
+                  ────
+                - ignore_hold_corners  「Ignore long-press on corners」
+                - screen_disable_double_tap  「Disable double tap」
+                  ────
+                - follow_links  「Links」
+                  ────
+                - menu_activate
+                - page_turns
+                - scrolling  「Scrolling」
+                - long_press  「Long-press on text」
+            ▸ network  「Network」  （7 项）
+                - network_wifi
+                - network_proxy
+                - network_powersave
+                - network_restore
+                - network_info
+                - network_before_wifi_action
+                - network_after_wifi_action
+                  ────
+            ▸ device  「Device」  （8 项）
+                - keyboard_layout  「Keyboard」
+                - font_ui_fallbacks
+                  ────
+                - time  「Time and date」
+                - units
+                - device_status_alarm  「Device status alerts」
+                - autosuspend
+                - cover_events  「Disable cover events」
+                - screenshot  「Screenshot folder」
+            - language
+              ────
+            - plugin_management  「Plugin management」
+            - patch_management
+              ────
+            - dictionary_lookup  「Dictionary lookup」
+            - dictionary_lookup_history  「Dictionary lookup history」
+            - wikipedia_lookup  「Wikipedia lookup」
+            - wikipedia_history  「Wikipedia history」
+            - translate_current_page  「Translate current page」
+            - fulltext_search_findall_results  「Last fulltext search results」
+            - bookmark_search  「Bookmark search」
+              ────
+            - dictionary_settings  「Dictionary settings」
+            - wikipedia_settings  「Wikipedia settings」
+            - translation_settings
+            - fulltext_search_settings  「Fulltext search settings」
+              ────
+            - history
+            - open_previous_document
+            - favorites
+            - collections
+            - bookmark_browser  「Bookmark browser」
+              ────
+            - profiles  「Profiles」
+              ────
+            ▸ help  「Help」  （6 项）
+                - quickstart_guide  「Quickstart guide」
+                  ────
+                - report_bug
+                - plugins_disable_external  「Disable external plugins and user-patches」
+                  ────
+                - ota_update
+                - version  「Version: %1」
+                - about  「About」
+            ▸ exit_menu  「Exit」  （2 项）
+                - restart_koreader  「Restart KOReader」
+                  ────
+                - sleep  「Sleep」
+
+  排了位置、但按估计在这台设备上不会出现的 id（50 个，出现条件满足时自动归位）：
+      · android_back_button（仅 Android）
+      · android_haptic_feedback（仅 Android）
+      · android_volume_keys（仅 Android）
+      · auto_frontlight（本版本源码里没有注册点）
+      · autodim（插件 autodim 已停用）
+      · autoshutdown（canPowerOff = no）
+      · autostandby（autostandby 插件只在 PocketBook 上生效；canStandby = no）
+      · autoturn（插件 autoturn 已停用）
+      · autowarmth（插件 autowarmth 已停用）
+      · backspace_as_back（没有实体键盘）
+      · battery_statistics（插件 batterystat 已停用）
+      · book_shortcuts（插件 bookshortcuts 已停用）
+      · calibre（插件 calibre 已停用）
+      · charging_led（canToggleChargingLED = no）
+      · cloudstorage（插件 cloudstorage 已停用）
+      · color_rendering（非彩屏）
+      · coverimage（插件 coverimage 已停用）
+      · doc_setting_tweak（插件 docsettingtweak 已停用）
+      · external_keyboard（插件 externalkeyboard 已停用）
+      · file_ext_assoc（canAssociateFileExtensions = no）
+      · find_book_in_calibre_catalog（插件 calibre 已停用）
+      · fullscreen（isAlwaysFullscreen() 为真）
+      · ignore_battery_optimizations（仅 Android）
+      · ignore_open_sleepcover（仅 Kobo）
+      · ignore_sleepcover（仅 Kobo）
+      · keep_alive（插件 keepalive 已停用）
+      · language_support（没有启用任何语言支持插件时不出现）
+      · mass_storage_actions（canToggleMassStorage = no）
+      · mass_storage_settings（canToggleMassStorage = no）
+      · move_to_archive（插件 movetoarchive 已停用）
+      · network_dismiss_scan（hasWifiManager = no）
+      · news_downloader（插件 newsdownloader 已停用）
+      · pageturn_power（仅 Kobo）
+      · poweroff（canPowerOff = no）
+      · qrclipboard（插件 qrclipboard 已停用）
+      · read_timer（插件 readtimer 已停用）
+      · reboot（canReboot = no）
+      · screen_timeout（仅 Android）
+      · speed_reading_module_perception_expander（插件 perceptionexpander 已停用）
+      · ssh（插件 SSH 已停用）
+      · start_bq（仅 Cervantes）
+      · start_content_selection（仅非触屏设备）
+      · switch_zoom_mode（本版本源码里没有注册点）
+      · synchronize_time（插件 timesync 已停用）
+      · system_statistics（插件 systemstat 已停用）
+      · terminal（插件 terminal 已停用）
+      · text_editor（插件 texteditor 已停用）
+      · toggle_bookmark（仅非触屏设备）
+      · vocabbuilder（插件 vocabbuilder 已停用）
+      · wallabag（插件 wallabag 已停用）
+
+  ── 压力模型（所有已知 id 都存在）
+     标签页数：4；孤儿项（NEW:）：0；会坏事的问题：0；结果与键的遍历顺序无关：是
+     · a_type_to_search 没列在排列里，靠 sorting_hint 自动挂到 physical_buttons_setup 末尾（默认排列下也一样，不算错）
+     · button_press_does_hotkeys 没列在排列里，靠 sorting_hint 自动挂到 physical_buttons_setup 末尾（默认排列下也一样，不算错）
+     · hello_world 没列在排列里，靠 sorting_hint 自动挂到 more_tools 末尾（默认排列下也一样，不算错）
+     · hotkeys 没列在排列里，靠 sorting_hint 自动挂到 physical_buttons_setup 末尾（默认排列下也一样，不算错）
+     · httpremote 没列在排列里，靠 sorting_hint 自动挂到 more_tools 末尾（默认排列下也一样，不算错）
+     · typesetfootnotes 没列在排列里，靠 sorting_hint 自动挂到 selection_text 末尾（默认排列下也一样，不算错）
+
+本文件小结：没有错误
+
+========================================================================
+书架页的菜单：filemanager_menu_order.lua
+========================================================================
+[语法] 通过：严格子集解析成功，共 18 个键、166 个条目（含分隔线）。
+
+(c) 同一个 id 出现两次：
+    无。
+
+(a) 引用了但哪儿都不存在的 id（默认排列、源码注册点、插件里都没有）：
+    无。（共引用 140 个不同的 id）
+
+(b) 默认排列里有、但既没排进菜单也没进 KOMenu:disabled 的 id：
+    无。（默认排列共 139 个 id，全部有去处）
+    源码里在本界面注册、默认排列却没列的 id（默认下就是孤儿），是否已安置：
+      · a_type_to_search —— 未列入，靠 sorting_hint 自动归位（停用的插件 hotkeys；plugins/hotkeys.koplugin/main.lua:412；sorting_hint=physical_buttons_setup）
+      · button_press_does_hotkeys —— 未列入，靠 sorting_hint 自动归位（停用的插件 hotkeys；plugins/hotkeys.koplugin/main.lua:429；sorting_hint=physical_buttons_setup）
+      · hello_world —— 未列入，靠 sorting_hint 自动归位（停用的插件 hello；plugins/hello.koplugin/main.lua:33；sorting_hint=more_tools）
+      · hotkeys —— 未列入，靠 sorting_hint 自动归位（停用的插件 hotkeys；plugins/hotkeys.koplugin/main.lua:444；sorting_hint=physical_buttons_setup）
+      · httpremote —— 未列入，靠 sorting_hint 自动归位（停用的插件 httpinspector；plugins/httpinspector.koplugin/main.lua:143；sorting_hint=more_tools）
+
+(d) 结构检查：
+    无错误。
+    被禁用（KOMenu:disabled）：tools, search, search_settings, plus_menu
+    嵌套容器及其文字来源：
+      · more_tools 「More tools」 frontend/ui/elements/common_info_menu_table.lua:19
+      · navigation 「Navigation」 frontend/ui/elements/common_settings_menu_table.lua:396
+      · document 「Document」 frontend/ui/elements/common_settings_menu_table.lua:573
+      · screen 「Screen」 frontend/ui/elements/common_settings_menu_table.lua:278
+      · taps_and_gestures 「Taps and gestures」 frontend/ui/elements/common_settings_menu_table.lua:287
+      · network 「Network」 frontend/ui/elements/common_settings_menu_table.lua:273
+      · device 「Device」 frontend/ui/elements/common_settings_menu_table.lua:805
+      · help 「Help」 frontend/ui/elements/common_info_menu_table.lua:29
+      · exit_menu 「Exit」 frontend/ui/elements/common_exit_menu_table.lua:8
+    标签页图标（写死在源码里）：
+      · filemanager_settings → appbar.filebrowser.svg   （frontend/apps/filemanager/filemanagermenu.lua:36）
+      · setting → appbar.settings.svg   （frontend/apps/filemanager/filemanagermenu.lua:39）
+      · main → appbar.menu.svg   （frontend/apps/filemanager/filemanagermenu.lua:48）
+
+(e) 按 menusorter.lua 的算法模拟：
+  ── 设备估计模型（Kindle Voyage + 启用的插件）
+     标签页数：3；孤儿项（NEW:）：0；会坏事的问题：0；结果与键的遍历顺序无关：是
+     ! main > more_tools > network 的最后一项后面带分隔线（只是不好看）
+
+  最终菜单树（设备估计模型；设备上不存在的项已略去；
+  「」里是源码中的英文原文，中文界面会显示翻译；* = 取决于文档类型）：
+    标签页 1：filemanager_settings  [图标 appbar.filebrowser]（4 项）
+        - filemanager_display_mode  「Project: Title settings」
+          ────
+        - sort_by
+        - reverse_sorting  「Reverse sorting」
+          ────
+        - file_search  「File search」
+    标签页 2：setting  [图标 appbar.settings]（2 项）
+        - frontlight  「Frontlight」
+        - night_mode  「Night mode」
+    标签页 3：main  [图标 appbar.menu]（4 项）
+        - opds  「OPDS catalog」
+        - statistics  「Reading statistics」
+          ────
+        - exit  「Exit」
+          ────
+        ▸ more_tools  「More tools」  （32 项，4 页）
+            - search_menu  「Menu search」
+              ────
+            ▸ navigation  「Navigation」  （7 项）
+                - start_with
+                  ────
+                - back_to_exit
+                - back_in_filemanager
+                - back_in_reader
+                  ────
+                - physical_buttons_setup
+                  ────
+                - opening_page_location_stack  「Add opening page to location history」
+                - skim_dialog_position
+            ▸ document  「Document」  （5 项）
+                - document_metadata_location
+                - document_metadata_location_move  「Move book metadata」
+                - document_auto_save
+                - document_metadata_arc  「Book metadata archive」
+                - document_end_action  「End of document action」
+            ▸ screen  「Screen」  （5 项）
+                - screensaver  「Sleep screen」
+                  ────
+                - screen_rotation
+                  ────
+                - screen_dpi
+                - screen_eink_opt
+                  ────
+                - screen_notification
+            ▸ taps_and_gestures  「Taps and gestures」  （6 项）
+                - gesture_manager  「Gesture manager」
+                - gesture_overview  「Gesture overview」
+                - gesture_intervals  「Gesture intervals」
+                  ────
+                - ignore_hold_corners  「Ignore long-press on corners」
+                - screen_disable_double_tap  「Disable double tap」
+                  ────
+                - menu_activate
+            ▸ network  「Network」  （7 项）
+                - network_wifi
+                - network_proxy
+                - network_powersave
+                - network_restore
+                - network_info
+                - network_before_wifi_action
+                - network_after_wifi_action
+                  ────
+            ▸ device  「Device」  （8 项）
+                - keyboard_layout  「Keyboard」
+                - font_ui_fallbacks
+                  ────
+                - time  「Time and date」
+                - units
+                - device_status_alarm  「Device status alerts」
+                - autosuspend
+                - cover_events  「Disable cover events」
+                - screenshot  「Screenshot folder」
+            - language
+              ────
+            - plugin_management  「Plugin management」
+            - patch_management
+            - advanced_settings  「Advanced settings」
+            - developer_options  「Developer options」
+              ────
+            - filebrowser_settings  「Settings」
+            - show_filter
+            - sort_mixed  「Folders and files mixed」
+              ────
+            - history
+            - open_last_document
+            - favorites
+            - collections
+            - bookmark_browser  「Bookmark browser」
+            - file_search_results  「Last file search results」
+              ────
+            - dictionary_lookup  「Dictionary lookup」
+            - dictionary_lookup_history  「Dictionary lookup history」
+            - wikipedia_lookup  「Wikipedia lookup」
+            - wikipedia_history  「Wikipedia history」
+            - dictionary_settings  「Dictionary settings」
+            - wikipedia_settings  「Wikipedia settings」
+              ────
+            - exporter
+            - profiles  「Profiles」
+            - cloud_storage  「Cloud storage」
+              ────
+            ▸ help  「Help」  （6 项）
+                - quickstart_guide  「Quickstart guide」
+                  ────
+                - report_bug
+                - plugins_disable_external  「Disable external plugins and user-patches」
+                  ────
+                - ota_update
+                - version  「Version: %1」
+                - about  「About」
+            ▸ exit_menu  「Exit」  （2 项）
+                - restart_koreader  「Restart KOReader」
+                  ────
+                - sleep  「Sleep」
+
+  排了位置、但按估计在这台设备上不会出现的 id（45 个，出现条件满足时自动归位）：
+      · android_back_button（仅 Android）
+      · android_haptic_feedback（仅 Android）
+      · android_volume_keys（仅 Android）
+      · auto_frontlight（本版本源码里没有注册点）
+      · autodim（插件 autodim 已停用）
+      · autoshutdown（canPowerOff = no）
+      · autostandby（autostandby 插件只在 PocketBook 上生效；canStandby = no）
+      · autowarmth（插件 autowarmth 已停用）
+      · backspace_as_back（没有实体键盘）
+      · battery_statistics（插件 batterystat 已停用）
+      · book_shortcuts（插件 bookshortcuts 已停用）
+      · calibre（插件 calibre 已停用）
+      · charging_led（canToggleChargingLED = no）
+      · cloudstorage（插件 cloudstorage 已停用）
+      · color_rendering（非彩屏）
+      · doc_setting_tweak（插件 docsettingtweak 已停用）
+      · external_keyboard（插件 externalkeyboard 已停用）
+      · file_ext_assoc（canAssociateFileExtensions = no）
+      · find_book_in_calibre_catalog（插件 calibre 已停用）
+      · fullscreen（isAlwaysFullscreen() 为真）
+      · ignore_battery_optimizations（仅 Android）
+      · ignore_open_sleepcover（仅 Kobo）
+      · ignore_sleepcover（仅 Kobo）
+      · keep_alive（插件 keepalive 已停用）
+      · language_support（没有启用任何语言支持插件时不出现）
+      · mass_storage_actions（canToggleMassStorage = no）
+      · mass_storage_settings（canToggleMassStorage = no）
+      · move_to_archive（插件 movetoarchive 已停用）
+      · network_dismiss_scan（hasWifiManager = no）
+      · news_downloader（插件 newsdownloader 已停用）
+      · pageturn_power（仅 Kobo）
+      · poweroff（canPowerOff = no）
+      · progress_sync（只在另一种界面注册）
+      · qrclipboard（插件 qrclipboard 已停用）
+      · read_timer（插件 readtimer 已停用）
+      · reboot（canReboot = no）
+      · screen_timeout（仅 Android）
+      · ssh（插件 SSH 已停用）
+      · start_bq（仅 Cervantes）
+      · synchronize_time（插件 timesync 已停用）
+      · system_statistics（插件 systemstat 已停用）
+      · terminal（插件 terminal 已停用）
+      · text_editor（插件 texteditor 已停用）
+      · vocabbuilder（插件 vocabbuilder 已停用）
+      · wallabag（插件 wallabag 已停用）
+
+  ── 压力模型（所有已知 id 都存在）
+     标签页数：3；孤儿项（NEW:）：0；会坏事的问题：0；结果与键的遍历顺序无关：是
+     · a_type_to_search 没列在排列里，靠 sorting_hint 自动挂到 physical_buttons_setup 末尾（默认排列下也一样，不算错）
+     · button_press_does_hotkeys 没列在排列里，靠 sorting_hint 自动挂到 physical_buttons_setup 末尾（默认排列下也一样，不算错）
+     · hello_world 没列在排列里，靠 sorting_hint 自动挂到 more_tools 末尾（默认排列下也一样，不算错）
+     · hotkeys 没列在排列里，靠 sorting_hint 自动挂到 physical_buttons_setup 末尾（默认排列下也一样，不算错）
+     · httpremote 没列在排列里，靠 sorting_hint 自动挂到 more_tools 末尾（默认排列下也一样，不算错）
+
+本文件小结：没有错误
+
+========================================================================
+总结：两个文件都没有错误。
