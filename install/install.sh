@@ -20,7 +20,7 @@ K=~/nas-admin/bin/kindle-ssh
 R=$(cd "$(dirname "$0")/.." && pwd)              # 仓库根目录（这个脚本在 install/ 下）
 D=/mnt/us/claude
 # 仓库里的文件 → Kindle 上的位置：CODE 在 device/core/，UI 在 device/ui/（装到 Kindle 上都是直接放在 $D/ 下），COVERS 在 device/covers/
-CODE="agent.sh draw.sh sync.sh fetch.sh push.sh toast.sh tap.sh key.sh dbg.sh nosleep.sh backup.sh ss-white.png"
+CODE="agent.sh draw.sh sync.sh fetch.sh push.sh toast.sh tap.sh key.sh dbg.sh nosleep.sh backup.sh touchrec.sh touchrec.lua ss-white.png"
 UI="ui-buttons.sh btn-sync.sh btn-koreader.sh ko-launch.sh ko-after.sh mode-watch.sh mode-toggle.sh open-assoc.sh open-app.lua ko-resident.sh state-sync.sh night.sh night-reader.lua wf-night.sh wf-apply.lua wf-init.lua x-expose.lua fbgray.lua topbar.sh topbar.lua topbar-icons.lua"
 COVERS="apply.sh 1q84-butterfly.jpg clippings.jpg koreader.jpg koreader-icon.png koreader-icon-line.txt"
 say() { echo "== $*"; }
@@ -123,7 +123,7 @@ do_code() {
   for f in $COVERS; do put "$R/device/covers/$f" "$D/covers/$f"; done
   put "$R/device/ui/orig.md5" "$D/ui/orig.md5"; put "$R/device/ui/new.md5" "$D/ui/new.md5"
   put "$R/device/core/emergency.sh" /mnt/us/emergency.sh
-  kk "cd $D && for f in agent.sh draw.sh sync.sh fetch.sh push.sh toast.sh tap.sh key.sh dbg.sh nosleep.sh backup.sh ui-buttons.sh btn-sync.sh btn-koreader.sh ko-launch.sh ko-after.sh mode-watch.sh mode-toggle.sh open-assoc.sh ko-resident.sh state-sync.sh night.sh wf-night.sh topbar.sh covers/apply.sh; do sh -n \$f || echo \"   语法有问题：\$f\"; done; [ -s $D/charge-cv ] || echo 4350 > $D/charge-cv; [ -s $D/wifi-off-mode ] || echo airplane > $D/wifi-off-mode; echo '   脚本语法检查完'"
+  kk "cd $D && for f in agent.sh draw.sh sync.sh fetch.sh push.sh toast.sh tap.sh key.sh dbg.sh nosleep.sh backup.sh touchrec.sh ui-buttons.sh btn-sync.sh btn-koreader.sh ko-launch.sh ko-after.sh mode-watch.sh mode-toggle.sh open-assoc.sh ko-resident.sh state-sync.sh night.sh wf-night.sh topbar.sh covers/apply.sh; do sh -n \$f || echo \"   语法有问题：\$f\"; done; [ -s $D/charge-cv ] || echo 4350 > $D/charge-cv; [ -s $D/wifi-off-mode ] || echo airplane > $D/wifi-off-mode; echo '   脚本语法检查完'"
   for f in "$R"/device/bg/*.pos; do [ -f "$f" ] && put "$f" "$D/bg/$(basename "$f")"; done      # 每张锁屏背景底部小字的位置（步骤 592）；背景图本身随整机备份
   # 改好的顶栏程序包在仓库的 assets/system-ui-fw5.13.6/（只适用于固件 5.13.6）；那里没有就退回原环境 NAS 归档目录里另存的那份。按 new.md5 核对后才推
   J=$R/assets/system-ui-fw5.13.6; [ -d "$J" ] || J=~/nas-admin/archive/kindle-voyage/ui-built-fw5.13.6

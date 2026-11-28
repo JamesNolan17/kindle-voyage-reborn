@@ -10,6 +10,7 @@
 - **夜间波形表只在 24–27℃ 这一个温度段看过实际效果**。别的温度段的清理序列是按同一条规则生成的，冷的时候、热的时候清不清得干净不知道。（[docs/features/night-mode.md](docs/features/night-mode.md)）
 - **自编的那一小段清理脉冲的长期影响没有数据**。（[docs/risks.md](docs/risks.md)）
 - KOReader 藏在后台时把 Kindle 接到电脑；KOReader 工具栏的充电图标随插拔变化；接电脑当 U 盘时充电备份是否让开——都要动手插线才能测，还没测。
+- **一次没查清原因的触屏失灵**（2026-11-28：在原生阅读器里调字体时，之后每一下点按都被系统当成"两根手指"，重启后恢复，再试没有重现）。现在有一个常驻的触屏记录器等它再出现。（[docs/features/touch-recorder.md](docs/features/touch-recorder.md)）
 - 救援版开机钩子本身、服务器端的救援脚本没有真机执行过。（[docs/features/backup-and-rescue.md](docs/features/backup-and-rescue.md)）
 - Lua 代码没有离线测试环境：`night-reader.lua selftest` 和 KOReader 的三个设备上测试只能在 Kindle 上跑。
 

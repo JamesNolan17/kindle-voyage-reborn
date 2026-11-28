@@ -63,6 +63,7 @@
 | 文档 | 一句话 |
 | --- | --- |
 | [features/wifi-and-remote.md](features/wifi-and-remote.md) | 用电池时 Wi-Fi 常关、不在家走 Tailscale、远程维护，以及那次事故 |
+| [features/touch-recorder.md](features/touch-recorder.md) | 一次没查清原因的触屏失灵，和为它常驻的触屏记录器 |
 
 ## 想把它交给自己的 AI agent
 

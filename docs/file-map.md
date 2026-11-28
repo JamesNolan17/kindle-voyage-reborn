@@ -43,6 +43,8 @@
 | `tap.sh` | `$D/tap.sh` | code | 模拟点一下屏幕（测试用） |
 | `key.sh` | `$D/key.sh` | code | 模拟按一下压感翻页键（测试用） |
 | `nosleep.sh` | `$D/nosleep.sh` | code | 调试时不让屏保出来 |
+| `touchrec.sh` | `$D/touchrec.sh` | code | 触屏记录器的起停（`sync` / `stop` / `status`）；`state-sync.sh` 每次都会叫它一声，保证记录器在跑 |
+| `touchrec.lua` | `$D/touchrec.lua` | code | 触屏记录器本身（常驻，KOReader 的 luajit 运行）：旁听触摸屏设备，只在"按着的手指变了"时记一行（[说明](features/touch-recorder.md)） |
 | `ss-white.png` | `$D/ss-white.png` | code | 一张纯白图：用来在内存里盖住官方锁屏壁纸 |
 
 ## 2. `device/ui/` → Kindle `$D/`（注意：不是 `$D/ui/`）
@@ -59,7 +61,7 @@
 | `ko-resident.sh` | `$D/ko-resident.sh` | code | KOReader 留在后台：冻结、唤醒、到点回收 |
 | `open-assoc.sh` | `$D/open-assoc.sh` | code | "点 AZW3 由谁来开"的切换：在应用登记表里登记 / 撤掉接管程序 |
 | `open-app.lua` | `$D/open-app.lua`，再由 `open-assoc.sh sync` 拷到 `/var/local/claude/open-app.lua` | code + 自动 | 开书接管程序（系统自带的 Lua 运行）：把"要开哪本书"交给看守，原生阅读器不启动 |
-| `state-sync.sh` | `$D/state-sync.sh` | code | 把跟着状态走的三样东西一次摆好：谁来开书、夜间标志、顶栏两个小东西 |
+| `state-sync.sh` | `$D/state-sync.sh` | code | 把跟着状态走的三样东西一次摆好：谁来开书、夜间标志、顶栏两个小东西；顺带保证触屏记录器在跑 |
 | `topbar.sh` | `$D/topbar.sh` | code | 顶栏上 K 徽标和月亮按钮的起停 |
 | `topbar.lua` | `$D/topbar.lua` | code | 徽标 / 月亮本身：一个贴在顶栏上的小窗口（KOReader 的 luajit 运行） |
 | `topbar-icons.lua` | `$D/topbar-icons.lua` | code | 三张 50×50 图标的数据（由 `make_topbar_icons.py` 生成） |
@@ -202,6 +204,7 @@
 | `tests/test_backup.sh` | `sh` | `backup.sh`、小管家里的备份节拍、锁屏提醒行 | — |
 | `tests/test_debug_freeze.sh` | `sh` | 调试冻结：`dbg.sh`、`draw.sh` 的统计、小管家的计时片段 | —（没有 `sqlite3` 命令时自带一个 Python 替身） |
 | `tests/test_sync_lock.sh` `test_sync_clip.sh` `test_sync_thumbs.sh` | `sh` | `sync.sh` 的防重入、换剪贴、写缩略图 | — |
+| `tests/touchrec-test.lua` | 在 Kindle 上：`cd /mnt/us/koreader && ./luajit <这个文件>` | 触屏记录器：喂一份造出来的触摸事件，核对正常记录、"可能卡住"的警告、日志换份。不碰真的触摸屏和真的日志 | 设备上的 `luajit` 和已装好的 `$D/touchrec.lua` |
 | `tests/test_topbar.sh` | `sh` | `topbar.sh` 的起停逻辑（用替身进程） | `perl`、`setsid` |
 | `tests/test_feed_server.py` | `python3` | 接收服务、备份包核对和清理 | — |
 | `tests/test_clippings.py` | `python3` | 划线归档 | — |
